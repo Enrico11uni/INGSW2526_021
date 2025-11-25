@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # SERVIZIO 1: Il Motore del Database (PostgreSQL)
+  postgres:
+    image: postgres:16            # Scarica l'ultima versione stabile
+    container_name: bugboard-db     # Il nome che vedrai su Docker Desktop
+    environment:
+      POSTGRES_USER: admin          # Username per accedere
+      POSTGRES_PASSWORD: password123 # Password per accedere
+      POSTGRES_DB: bugboard_db      # Crea subito questo DB vuoto
+    ports:
+      - "5433:5432"                 # Apre la porta 5432 del tuo PC
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # SALVA I DATI SUL TUO DISCO!
+
+  # SERVIZIO 2: L'interfaccia grafica per gestire il DB (pgAdmin)
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: bugboard-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"                   # Apre il sito di gestione su http://localhost:5050
+    depends_on:
+      - postgres                    # Parte solo dopo che il DB è acceso
+
+# DEFINIZIONE VOLUME (Il "magazzino" persistente dei dati)
+volumes:
+  postgres_data:
