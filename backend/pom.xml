@@ -10,7 +10,7 @@
         <version>3.4.0</version> <relativePath/>
     </parent>
 
-    <groupId>unina.bugboard.backend</groupId>
+    <groupId>bugboard</groupId>
     <artifactId>backend</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>backend</name>
