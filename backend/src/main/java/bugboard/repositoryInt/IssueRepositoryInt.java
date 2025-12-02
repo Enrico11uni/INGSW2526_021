@@ -1,7 +1,6 @@
 package bugboard.repositoryInt;
 
 import bugboard.model.*;
-import bugboard.model.Tipologia;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
