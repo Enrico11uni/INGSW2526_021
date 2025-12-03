@@ -14,6 +14,11 @@ public interface IssueRepositoryInt extends JpaRepository<Issue, Long> {
 
     List<Issue> findByReporter(Utente reporter);
 
-    List<Issue> findByReporterAndStato(Utente reporter, StatoIssue stato);
+    // Teoricamente non dovrebbe servire, avendo già le due precedenti
+    //List<Issue> findByReporterAndStato(Utente reporter, StatoIssue stato);
+
+    boolean existsByTitoloAndReporter(String titolo, Utente reporter);
+
+
 
 }

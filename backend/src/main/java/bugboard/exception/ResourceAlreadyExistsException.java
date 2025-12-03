@@ -10,7 +10,12 @@ public class ResourceAlreadyExistsException extends RuntimeException {
         super(resourceName + " con "+fieldName+": " + uniqueValue + " già esistente");
     }
 
+    public ResourceAlreadyExistsException(String resourceName, String fieldName, Object fieldValue, String detail) {
+        super("%s con %s '%s' esiste già. %s".formatted(resourceName, fieldName, fieldValue, detail));
+    }
+
     public ResourceAlreadyExistsException(String message) {
         super(message);
     }
+    
 }

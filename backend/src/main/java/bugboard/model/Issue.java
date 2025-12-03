@@ -39,7 +39,7 @@ public class Issue {
     }
 
     public Issue(String titolo, String descrizione, Tipologia tipo, Priorita priorita, byte[] immagine, Utente reporter) {
-        this();
+        this(); // Richiama il costruttore di default
         if(titolo != null) this.titolo = titolo.strip();
         if(descrizione != null) this.descrizione = descrizione.strip();
         this.tipo = tipo;

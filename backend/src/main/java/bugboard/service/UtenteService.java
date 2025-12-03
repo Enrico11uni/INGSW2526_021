@@ -43,7 +43,7 @@ public class UtenteService {
 
     public List<UtenteDTO> getAllUtenti() {
         List<Utente> listaUtenti = utenteRepository.findAll();
-        List<UtenteDTO> listaDto = new ArrayList<>();
+        List<UtenteDTO> listaDto = new ArrayList<>(); // In questo punto si potrebbe sfruttare il principio copyList usato in IssueService
 
         for (Utente utente : listaUtenti) {
             listaDto.add(UtenteDTO.fromEntity(utente));
@@ -79,6 +79,18 @@ public class UtenteService {
         Utente utenteSalvato = utenteRepository.save(utente);
 
         return UtenteDTO.fromEntity(utenteSalvato);
+    }
+
+    // Funzione di eliminaUtente (in caso la rimuoviamo/modifichiamo)
+    // Dichiarare eliminaUtente di tipo UtenteDTO rende il codice più testabile con jUnit
+    // (asserzione diretta sul dato)
+    @Transactional
+    public UtenteDTO eliminaUtente(Long id){
+        Utente utenteDaCancellare = trovaUtenteOErrore(id);
+        utenteRepository.delete(utenteDaCancellare);
+
+        // Restituiamo l'utente cancellato al frontend
+        return UtenteDTO.fromEntity(utenteDaCancellare);
     }
 
     // Ci servirà con IssueService (reporter) e CommentoService (autore)
