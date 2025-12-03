@@ -10,8 +10,6 @@ public interface UtenteRepositoryInt extends JpaRepository<Utente, Long> {
 
     //Optional evita il rischio di NullPointerException
     Optional<Utente> findByEmail(String email);
-
     boolean existsByEmail(String email);
 
-    Optional<Utente> findByEmailAndPassword(String email, String password);
 }
