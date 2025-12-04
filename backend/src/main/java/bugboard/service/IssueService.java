@@ -84,13 +84,7 @@ public class IssueService {
     @Transactional
     public IssueDTO modificaStatoIssue(Long idIssue){
         Issue issue = trovaIssue(idIssue);
-        if(issue.getStato()==StatoIssue.TODO)
-            issue.iniziaLavorazione();
-        else if(issue.getStato()==StatoIssue.IN_PROGRESS)
-            issue.risolvi();
-        else // stato = DONE
-            issue.riapri();
-
+        avanzaStato(issue);
         Issue issueAggiornata = issueRepository.save(issue);
         return IssueDTO.fromEntity(issueAggiornata);
     }
@@ -106,6 +100,9 @@ public class IssueService {
         return IssueDTO.fromEntity(issueDaCancellare);
     }
 
+    protected Issue getEntityById(Long id) {
+        return trovaIssue(id);
+    }
 
     // Metodi privati Helper
     private Issue costruisciNuovaIssue(IssueDTO issueDTO, Utente reporter){
@@ -135,6 +132,21 @@ public class IssueService {
             throw new PermissionDeniedException("Non hai permessi necessari per eliminare questa issue.");
         }
 
+        return true;
+    }
+
+    private boolean avanzaStato(Issue issue) {
+        switch (issue.getStato()) {
+            case TODO:
+                issue.iniziaLavorazione(); // Passa a IN_PROGRESS
+                break;
+            case IN_PROGRESS:
+                issue.risolvi();           // Passa a DONE
+                break;
+            case DONE:
+                issue.riapri();            // Torna a TODO (Riapertura)
+                break;
+        }
         return true;
     }
 

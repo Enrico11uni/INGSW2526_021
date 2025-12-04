@@ -48,49 +48,6 @@ public class Issue {
         this.reporter = reporter;
     }
 
-    public boolean aggiornaDettagli(String nuovoTitolo, String nuovaDescrizione, Tipologia nuovoTipo, Priorita nuovaPriorita) {
-        boolean modificato = false;
-
-        if(aggiornaTitolo(nuovoTitolo)) modificato = true;
-        if(aggiornaDescrizione(nuovaDescrizione)) modificato = true;
-        if(aggiornaTipo(nuovoTipo)) modificato = true;
-        if(aggiornaPriorita(nuovaPriorita)) modificato = true;
-
-        return modificato;
-    }
-
-    private boolean aggiornaTitolo(String nuovoTitolo) {
-        if(nuovoTitolo != null && !nuovoTitolo.isBlank()) {
-            this.titolo = nuovoTitolo.strip();
-            return true;
-        }
-        return false;
-    }
-
-    private boolean aggiornaDescrizione(String nuovaDescrizione) {
-        if(nuovaDescrizione != null && !nuovaDescrizione.isBlank()) {
-            this.descrizione = nuovaDescrizione.strip();
-            return true;
-        }
-        return false;
-    }
-
-    private boolean aggiornaTipo(Tipologia nuovoTipo) {
-        if(nuovoTipo != null) {
-            this.tipo = nuovoTipo;
-            return true;
-        }
-        return false;
-    }
-
-    private boolean aggiornaPriorita(Priorita nuovaPriorita) {
-        if(nuovaPriorita != null) {
-            this.priorita = nuovaPriorita;
-            return true;
-        }
-        return false;
-    }
-
     public Issue iniziaLavorazione() {
         this.stato = StatoIssue.IN_PROGRESS;
         return this;
@@ -103,11 +60,6 @@ public class Issue {
 
     public Issue riapri() {
         this.stato = StatoIssue.TODO;
-        return this;
-    }
-
-    public Issue cambiaImmagine(byte[] nuovaImmagine) {
-        this.immagine = nuovaImmagine;
         return this;
     }
 
