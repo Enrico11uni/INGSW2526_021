@@ -8,7 +8,6 @@ import bugboard.exception.ResourceAlreadyExistsException;
 import bugboard.exception.PermissionDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -73,7 +72,7 @@ public class IssueService {
     }
 
     // get filtro per "Reporter"
-    public List<IssueDTO> getIssuesByReporter(Long idReporter){
+    public List<IssueDTO> getIssuesByIdReporter(Long idReporter){
         Utente reporter = utenteService.getEntityById(idReporter);
         return issueRepository.findByReporter(reporter)
                 .stream()
