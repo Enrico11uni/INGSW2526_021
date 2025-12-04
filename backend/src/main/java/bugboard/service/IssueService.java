@@ -41,48 +41,44 @@ public class IssueService {
     }
 
     public List<IssueDTO> getAllIssues() {
-        List<Issue> listaIssue = issueRepository.findAll();
-        verifyEmptyList(listaIssue);
-        List<IssueDTO> listaIssueDTO = new ArrayList<>();
-
-        for (Issue issue : listaIssue) {
-            listaIssueDTO.add(IssueDTO.fromEntity(issue));
-        }
-
-        return listaIssueDTO;
+        return issueRepository.findAll()
+                .stream() // Apertura di uno stream inline al posto del classico for
+                .map(IssueDTO::fromEntity)
+                .toList();
     }
 
     // get filtro per "StatoIssue"
     public List<IssueDTO> getIssuesByStato(StatoIssue stato) {
-        List<Issue> listaIssuePerStato = issueRepository.findByStato(stato);
-        verifyEmptyList(listaIssuePerStato);
+        return issueRepository.findByStato(stato)
+                .stream()
+                .map(IssueDTO::fromEntity)
+                .toList();
 
-        return copyList(listaIssuePerStato);
     }
 
     // get filtro per "Tipologia"
     public List<IssueDTO> getIssuesByType(Tipologia tipo) {
-        List<Issue> listaIssuePerTipo = issueRepository.findByTipo(tipo);
-        verifyEmptyList(listaIssuePerTipo);
-
-        return copyList(listaIssuePerTipo);
+        return issueRepository.findByTipo(tipo)
+                .stream()
+                .map(IssueDTO::fromEntity)
+                .toList();
     }
 
     // get filtro per "Priorita"
     public List<IssueDTO> getIssuesByPriority(Priorita priorita){
-        List<Issue> listaIssuePerPriorita = issueRepository.findByPriorita(priorita);
-        verifyEmptyList(listaIssuePerPriorita);
-
-        return copyList(listaIssuePerPriorita);
+        return issueRepository.findByPriorita(priorita)
+                .stream()
+                .map(IssueDTO::fromEntity)
+                .toList();
     }
 
     // get filtro per "Reporter"
     public List<IssueDTO> getIssuesByReporter(Long idReporter){
         Utente reporter = utenteService.getEntityById(idReporter);
-        List<Issue> listaIssuePerReporter = issueRepository.findByReporter(reporter);
-        verifyEmptyList(listaIssuePerReporter);
-
-        return copyList(listaIssuePerReporter);
+        return issueRepository.findByReporter(reporter)
+                .stream()
+                .map(IssueDTO::fromEntity)
+                .toList();
     }
 
     @Transactional
@@ -140,23 +136,6 @@ public class IssueService {
         }
 
         return true;
-    }
-
-    private boolean verifyEmptyList(List<Issue> listaIssue){
-        if(listaIssue.isEmpty()){
-            throw new ResourceNotFoundException("Nessuna issue trovata nel sistema.");
-        }
-
-        return true;
-    }
-
-    private List<IssueDTO> copyList(List<Issue> listaIssue){
-        List<IssueDTO> listaIssueDTO = new ArrayList<>();
-        for(Issue issue : listaIssue){
-            listaIssueDTO.add(IssueDTO.fromEntity(issue));
-        }
-
-        return listaIssueDTO;
     }
 
 }

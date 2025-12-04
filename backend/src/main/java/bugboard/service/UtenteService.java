@@ -42,14 +42,10 @@ public class UtenteService {
     }
 
     public List<UtenteDTO> getAllUtenti() {
-        List<Utente> listaUtenti = utenteRepository.findAll();
-        List<UtenteDTO> listaDto = new ArrayList<>(); // In questo punto si potrebbe sfruttare il principio copyList usato in IssueService
-
-        for (Utente utente : listaUtenti) {
-            listaDto.add(UtenteDTO.fromEntity(utente));
-        }
-
-        return listaDto;
+         return utenteRepository.findAll()
+            .stream()
+            .map(UtenteDTO::fromEntity)
+            .toList();
     }
 
     public UtenteDTO autenticaUtente(String email, String passwordInChiaro) {
@@ -123,7 +119,7 @@ public class UtenteService {
 
     private Utente trovaUtenteOErrore(Long id) {
         return utenteRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Utente non trovato nel sistema."));
+                .orElseThrow(() -> new ResourceNotFoundException("Utente", "id", id));
     }
 
     private Utente costruisciNuovoUtente(UtenteDTO dto) {
