@@ -47,6 +47,13 @@ public class UtenteService {
             .toList();
     }
 
+    // Metodo necessario per prelevare dai token l'id di un utente
+    public Long getIdByEmail(String email){
+        return utenteRepository.findByEmail(email)
+                .map(Utente::getIdUtente)
+                .orElseThrow( () -> new ResourceNotFoundException("Utente", "email", email));
+    }
+
     public UtenteDTO autenticaUtente(String email, String passwordInChiaro) {
         Utente utente = utenteRepository.findByEmail(email)
                 .orElseThrow(() -> new InvalidCredentialsException("Credenziali non valide"));

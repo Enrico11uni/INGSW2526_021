@@ -2,25 +2,36 @@ package bugboard.dto;
 
 import bugboard.model.*;
 import jakarta.validation.constraints.*;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDateTime;
 
 public class IssueDTO {
 
+    // Impostiamo come "readOnly" i campi che non posso essere modificati dal Client
+    // idIssue, Data, NomeReporter (che sono a carico del Server)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Long idIssue;
+
     @NotBlank(message = "Il titolo non può essere vuoto")
     @Size(max = 100, message = "Il titolo è troppo lungo (max 100 caratteri)")
     private String titolo;
+
     @NotBlank(message = "La descrizione è obbligatoria")
     @Size(max = 5000, message = "La descrizione è troppo lunga (max 5000 caratteri)")
     private String descrizione;
+
     @NotNull(message = "Devi selezionare la tipologia del problema")
     private Tipologia tipo;
     private StatoIssue stato;
+
     @NotNull(message = "Seleziona una priorità")
     private Priorita priorita;
+
     private byte[] immagine;
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private LocalDateTime dataCreazione;
     private Long reporterId;
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String reporterNome;
 
     public IssueDTO() {}

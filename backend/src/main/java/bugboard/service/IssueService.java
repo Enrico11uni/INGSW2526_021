@@ -24,7 +24,9 @@ public class IssueService {
     }
 
     @Transactional
-    public IssueDTO creaNuovaIssue(IssueDTO issueDTO, Long idReporter) {
+    public IssueDTO creaNuovaIssue(IssueDTO issueDTO, String emailReporter) {
+
+        Long idReporter = utenteService.getIdByEmail(emailReporter);
         Utente reporter = utenteService.getEntityById(idReporter);
         verifyUniqueIssue(issueDTO.getTitolo(), reporter);
         Issue nuovaIssue = costruisciNuovaIssue(issueDTO, reporter);
@@ -71,8 +73,9 @@ public class IssueService {
                 .toList();
     }
 
-    // get filtro per "Reporter"
-    public List<IssueDTO> getIssuesByIdReporter(Long idReporter){
+    // get filtro per "Reporter" (per visualizzare le proprie issues segnalate)
+    public List<IssueDTO> getIssuesByIdReporter(String emailReporter){
+        Long idReporter = utenteService.getIdByEmail(emailReporter);
         Utente reporter = utenteService.getEntityById(idReporter);
         return issueRepository.findByReporter(reporter)
                 .stream()
@@ -89,7 +92,8 @@ public class IssueService {
     }
 
     @Transactional
-    public IssueDTO eliminaIssue(Long idIssue, Long idUtenteLoggato){
+    public IssueDTO eliminaIssue(Long idIssue, String emailUtente){
+        Long idUtenteLoggato = utenteService.getIdByEmail(emailUtente);
         Issue issueDaCancellare = trovaIssue(idIssue);
         Utente utenteLoggato = utenteService.getEntityById(idUtenteLoggato);
         verificaPermessiCancellazioneIssue(issueDaCancellare, utenteLoggato);
