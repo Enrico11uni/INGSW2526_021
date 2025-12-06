@@ -29,6 +29,8 @@ public class CommentoService {
         Utente autore = utenteService.getEntityById(idAutore);
         Issue issueCommento = issueService.getEntityById(idIssue);
         Commento nuovoCommento = costruisciNuovoCommento(commentoDTO, autore, issueCommento);
+
+        issueCommento.aggiungiCommento(nuovoCommento); // Aggiornamento elencoCommenti dell'issue
         Commento commentoSalvato = commentoRepository.save(nuovoCommento);
 
         // Restituisce un oggetto DTO con solo i dati da trasmettere mediante Http
@@ -51,6 +53,11 @@ public class CommentoService {
         Commento commentoDaCancellare = trovaCommento(idCommento);
         Utente utenteLoggato = utenteService.getEntityById(idUtenteLoggato);
         verificaPermessiCancellazioneCommento(commentoDaCancellare, utenteLoggato);
+
+        Issue issuePadre = commentoDaCancellare.getIssue();
+        if(issuePadre!=null){
+            issuePadre.rimuoviCommento(commentoDaCancellare); // Aggiornamento elencoCommenti issue
+        }
 
         commentoRepository.delete(commentoDaCancellare);
 
