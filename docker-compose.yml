@@ -1,20 +1,20 @@
-# version: '3.8'
+version: '3.8'
 
 services:
-  # SERVIZIO 1: Il Motore del Database (PostgreSQL)
+  # --- SERVIZIO 1: DATABASE ---
   postgres:
-    image: postgres:16            # Scarica l'ultima versione stabile
-    container_name: bugboard-db     # Il nome che vedrai su Docker Desktop
+    image: postgres:16
+    container_name: bugboard-db
     environment:
-      POSTGRES_USER: admin          # Username per accedere
-      POSTGRES_PASSWORD: password123 # Password per accedere
-      POSTGRES_DB: bugboard_db      # Crea subito questo DB vuoto
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: bugboard_db
     ports:
-      - "5433:5432"                 # Apre la porta 5432 del tuo PC
+      - "5433:5432" # Su AWS meglio usare la porta standard
     volumes:
-      - postgres_data:/var/lib/postgresql/data # SALVA I DATI SUL TUO DISCO!
+      - postgres_data:/var/lib/postgresql/data
 
-  # SERVIZIO 2: L'interfaccia grafica per gestire il DB (pgAdmin)
+  # --- SERVIZIO 2: PGADMIN (Opzionale su AWS, ma comodo) ---
   pgadmin:
     image: dpage/pgadmin4
     container_name: bugboard-pgadmin
@@ -22,10 +22,24 @@ services:
       PGADMIN_DEFAULT_EMAIL: admin@admin.com
       PGADMIN_DEFAULT_PASSWORD: admin
     ports:
-      - "5050:80"                   # Apre il sito di gestione su http://localhost:5050
+      - "5050:80"
     depends_on:
-      - postgres                    # Parte solo dopo che il DB è acceso
+      - postgres
 
-# DEFINIZIONE VOLUME (Il "magazzino" persistente dei dati)
+  # --- SERVIZIO 3: IL TUO BACKEND ---
+  backend:
+    build: ./backend                      # Costruisci usando il Dockerfile nella cartella corrente
+    container_name: bugboard-app
+    ports:
+      - "8080:8080"               # Apri la porta per il Frontend
+    depends_on:
+      - postgres                  # Aspetta che il DB sia pronto
+    environment:
+      # SOVRASCRIVIAMO LA CONFIGURAZIONE DI SPRING PER DOCKER
+      # Nota la magia: al posto di "localhost" scriviamo "postgres" (il nome del servizio sopra)
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/bugboard_db
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: password123
+
 volumes:
   postgres_data:
