@@ -28,40 +28,6 @@ public class Utente {
         this.ruolo = ruolo;
     }
 
-    public boolean aggiornaProfilo(String nuovoNome, String nuovoCognome, String nuovaEmail) {
-        boolean modificato = false;
-
-        if(aggiornaNome(nuovoNome)) modificato = true;
-        if(aggiornaCognome(nuovoCognome)) modificato = true;
-        if(aggiornaEmail(nuovaEmail)) modificato = true;
-
-        return modificato;
-    }
-
-    private boolean aggiornaNome(String nuovoNome) {
-        if(nuovoNome != null && !nuovoNome.isBlank()) {
-            this.nome = nuovoNome.strip();
-            return true;
-        }
-        return false;
-    }
-
-    private boolean aggiornaCognome(String nuovoCognome) {
-        if(nuovoCognome != null && !nuovoCognome.isBlank()) {
-            this.cognome = nuovoCognome.strip();
-            return true;
-        }
-        return false;
-    }
-
-    private boolean aggiornaEmail(String nuovaEmail) {
-        if(nuovaEmail != null && !nuovaEmail.isBlank()) {
-            this.email = nuovaEmail.strip();
-            return true;
-        }
-        return false;
-    }
-
     public Utente cambiaPassword(String nuovaPasswordCriptata) {
         if(nuovaPasswordCriptata != null && !nuovaPasswordCriptata.isBlank()) {
             this.password = nuovaPasswordCriptata;

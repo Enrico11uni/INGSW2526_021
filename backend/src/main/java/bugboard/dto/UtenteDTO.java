@@ -2,6 +2,7 @@ package bugboard.dto;
 
 import bugboard.model.Utente;
 import bugboard.model.Ruolo;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.*;
 
 public class UtenteDTO {
@@ -19,6 +20,7 @@ public class UtenteDTO {
             regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!_]).*$",
             message = "La password deve contenere una maiuscola, una minuscola, un numero e un carattere speciale"
     )
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)      // La password arriva ma non torna indietro
     private String password; // Usato solo in ingresso dal Frontend. In uscita sarà null
     private Ruolo ruolo;
 

@@ -64,15 +64,6 @@ public class UtenteService {
     }
 
     @Transactional
-    public UtenteDTO aggiornaDatiUtente(Long id, UtenteDTO dto) {
-        Utente utente = trovaUtenteOErrore(id);
-        validaCambioEmail(utente, dto.getEmail());
-        Utente utenteAggiornato = applicaModificheESalva(utente, dto);
-
-        return UtenteDTO.fromEntity(utenteAggiornato);
-    }
-
-    @Transactional
     public UtenteDTO modificaPassword(Long id, String vecchiaPassword, String nuovaPassword) {
         Utente utente = trovaUtenteOErrore(id);
         controllaPassword(vecchiaPassword, utente.getPassword());
@@ -133,18 +124,4 @@ public class UtenteService {
         return new Utente(dto.getNome(), dto.getCognome(), dto.getEmail(), passwordCriptata, dto.getRuolo());
     }
 
-    private boolean validaCambioEmail(Utente utenteCorrente, String nuovaEmail) {
-        if (nuovaEmail == null || nuovaEmail.isBlank() || nuovaEmail.equals(utenteCorrente.getEmail())) {
-            return true;
-        }
-        return validaMailUnica(nuovaEmail);
-    }
-
-    private Utente applicaModificheESalva(Utente utente, UtenteDTO dto) {
-        boolean modificato = utente.aggiornaProfilo(dto.getNome(), dto.getCognome(), dto.getEmail());
-        if (modificato) {
-            return utenteRepository.save(utente);
-        }
-        return utente;
-    }
 }

@@ -26,8 +26,9 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll()
-                        .anyRequest().authenticated()
+                        .requestMatchers("/api/auth/login").permitAll()     // Login pubblico
+                        .requestMatchers("/api/auth/registra").authenticated()      // Registrazione protetta (solo AMMINISTRATORI)
+                        .anyRequest().authenticated()       // Tutto il resto è protetto
                 )
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authenticationProvider(authenticationProvider)
