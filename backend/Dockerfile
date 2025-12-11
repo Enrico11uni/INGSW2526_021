@@ -1,8 +1,15 @@
-# 1. Usiamo l'immagine Eclipse Temurin (la nuova standard per Java 21)
+# 1. Usiamo l'immagine base (Eclipse Temurin è ottima per Java 21)
 FROM eclipse-temurin:21-jdk
 
-# 2. Copiamo il file .jar (Il resto rimane uguale)
+# (Opzionale) Creiamo una cartella di lavoro per ordine
+WORKDIR /app
+
+# 2. Documentiamo la porta (Buona norma!)
+EXPOSE 8080
+
+# 3. Copiamo il file .jar
+# Nota: Copio in /app/app.jar perché ho impostato WORKDIR
 COPY target/*.jar app.jar
 
-# 3. Avvio
-ENTRYPOINT ["java", "-jar", "/app.jar"]
+# 4. Avvio
+ENTRYPOINT ["java", "-jar", "app.jar"]
