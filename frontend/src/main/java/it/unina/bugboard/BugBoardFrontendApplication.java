@@ -1,4 +1,4 @@
-package bugboard;
+package it.unina.bugboard;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
