@@ -1,0 +1,95 @@
+/* =================================================================
+   1. CONFIGURAZIONE FONT
+================================================================= */
+@font-face {
+    font-family: 'Poppins';
+    src: url('../fonts/Poppins-Regular.ttf');
+}
+
+@font-face {
+    font-family: 'Poppins Bold';
+    src: url('../fonts/Poppins-Bold.ttf');
+}
+
+.root {
+    -fx-font-family: 'Poppins';
+}
+
+/* =================================================================
+   2. LA CARD "GLASSMORPHISM" (Il Form Trasparente)
+================================================================= */
+.login-card {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+
+    -fx-border-color: rgba(255, 255, 255, 0.3);
+    -fx-border-width: 1px;
+    -fx-border-radius: 30px;
+    -fx-background-radius: 30px;
+
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.4), 30, 0, 0, 10);
+}
+
+/* =================================================================
+   3. STILE SCRITTE E IMMAGINI (Effetto 3D)
+================================================================= */
+
+.app-title {
+    -fx-font-family: 'Poppins Bold';
+    -fx-font-size: 55px;
+    -fx-fill: white;
+    -fx-effect: dropshadow(two-pass-box, rgba(0, 0, 0, 0.5), 10, 0, 0, 5);
+}
+
+.app-logo, .app-laptop {
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.5), 20, 0, 0, 10);
+}
+
+/* =================================================================
+   4. CAMPI DI TESTO (MaterialFX Override)
+================================================================= */
+.mfx-text-field, .mfx-password-field {
+    -fx-background-color: white;
+    -fx-background-radius: 15px;
+    -fx-border-color: transparent;
+    -fx-text-fill: #333333;
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 14px;
+    -fx-border-width: 0;
+}
+
+.mfx-text-field, .mfx-password-field {
+    -fx-prompt-text-fill: #999999;
+
+    -fx-text-fill: #333333;
+}
+
+.mfx-text-field .floating-text, .mfx-password-field .floating-text {
+    -fx-text-fill: #999999;
+}
+
+.mfx-text-field:focused, .mfx-password-field:focused {
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 0);
+}
+
+.mfx-text-field .text-field, .mfx-password-field .password-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: #333333;
+}
+
+/* =================================================================
+   5. BOTTONE LOG IN
+================================================================= */
+.mfx-button {
+    -fx-background-color: white;
+    -fx-text-fill: #333333;
+    -fx-background-radius: 15px;
+    -fx-font-family: 'Poppins Bold';
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 3);
+}
+
+.mfx-button:hover {
+    -fx-background-color: #f2f2f2;
+}
