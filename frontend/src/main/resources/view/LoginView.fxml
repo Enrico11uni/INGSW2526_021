@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import io.github.palexdev.materialfx.controls.MFXPasswordField?>
+<?import io.github.palexdev.materialfx.controls.MFXTextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<StackPane alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="445.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unina.bugboard.controller.LoginController">
+   <children>
+      <ImageView fitHeight="456.0" fitWidth="800.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../../../../Downloads/backgroundBugBoard.png" />
+         </image>
+      </ImageView>
+      <StackPane alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="405.0">
+         <children>
+            <ImageView fitHeight="197.0" fitWidth="197.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER">
+               <image>
+                  <Image url="@../../../../../../../Downloads/Gemini_Generated_Image_84io2p84io2p84io-removebg-preview.png" />
+               </image>
+               <StackPane.margin>
+                  <Insets bottom="250.0" right="250.0" />
+               </StackPane.margin>
+            </ImageView>
+            <ImageView fitHeight="235.0" fitWidth="371.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER">
+               <image>
+                  <Image url="@../../../../../../../Downloads/Gemini_Generated_Image_bo0wqhbo0wqhbo0w-removebg-preview.png" />
+               </image>
+               <StackPane.margin>
+                  <Insets top="85.0" />
+               </StackPane.margin>
+            </ImageView>
+            <Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="300.0" text="BugBoard" textFill="WHITE">
+               <font>
+                  <Font size="55.0" />
+               </font>
+               <StackPane.margin>
+                  <Insets bottom="250.0" left="125.0" />
+               </StackPane.margin>
+            </Label>
+         </children>
+         <StackPane.margin>
+            <Insets right="380.0" />
+         </StackPane.margin>
+      </StackPane>
+      <StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="310.0">
+         <children>
+            <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="320.0" spacing="15.0">
+               <padding>
+                  <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+               </padding>
+               <children>
+                  <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../../../../../Downloads/user_icon.png" />
+                     </image>
+                  </ImageView>
+                  <MFXTextField fx:id="emailField" floatMode="DISABLED" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="35.0" prefWidth="250.0" promptText="email">
+                     <font>
+                        <Font name="Roboto" size="14.0" />
+                     </font>
+                  </MFXTextField>
+                  <MFXPasswordField fx:id="passwordField" floatMode="DISABLED" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="35.0" prefWidth="250.0" promptText="password">
+                     <font>
+                        <Font name="Roboto" size="14.0" />
+                     </font>
+                  </MFXPasswordField>
+                  <MFXButton fx:id="loginButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onAction="#onClickLogin" prefHeight="35.0" prefWidth="75.0" text="Log in" />
+               </children>
+               <StackPane.margin>
+                  <Insets />
+               </StackPane.margin>
+            </VBox>
+         </children>
+         <padding>
+            <Insets bottom="35.0" top="35.0" />
+         </padding>
+         <StackPane.margin>
+            <Insets bottom="35.0" right="45.0" top="35.0" />
+         </StackPane.margin>
+      </StackPane>
+   </children>
+</StackPane>
