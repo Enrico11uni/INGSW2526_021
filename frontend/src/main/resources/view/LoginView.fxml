@@ -10,12 +10,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane alignment="CENTER_RIGHT"
-           maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
-           prefHeight="445.0" prefWidth="800.0"
-           stylesheets="@../styles/LoginStyles.css"
-           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="it.unina.bugboard.controller.LoginController">
+<StackPane alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="445.0" prefWidth="800.0" stylesheets="@../styles/LoginStyles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unina.bugboard.controller.LoginController">
    <children>
       <ImageView fitHeight="456.0" fitWidth="800.0" pickOnBounds="true" preserveRatio="true">
          <image>
@@ -30,7 +25,7 @@
                   <Image url="@../icons/logo_BugBoard.png" />
                </image>
                <StackPane.margin>
-                  <Insets bottom="250.0" right="250.0" />
+                  <Insets bottom="250.0" right="260.0" />
                </StackPane.margin>
             </ImageView>
 
@@ -43,7 +38,7 @@
                </StackPane.margin>
             </ImageView>
 
-            <Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="300.0" styleClass="app-title" text="BugBoard" textFill="WHITE">
+            <Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="300.0" styleClass="app-title" text="BugBoard" textFill="WHITE" StackPane.alignment="CENTER">
                <StackPane.margin>
                   <Insets bottom="250.0" left="125.0" />
                </StackPane.margin>

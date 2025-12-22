@@ -40,7 +40,6 @@ public class AuthService {
 
 
     // Metodi privati helper
-
     private String creaJsonLogin(String email, String password) throws JsonProcessingException {
         Map<String, String> credentials = new HashMap<>();
         credentials.put("email",email);
@@ -75,7 +74,7 @@ public class AuthService {
 
     private Utente estraiUtente(JsonNode node) throws JsonProcessingException{
         if(node.has("utente")){
-            return mapper.treeToValue(node.get("Utente"),Utente.class);
+            return mapper.treeToValue(node.get("utente"),Utente.class);
         }
         return null;
     }
