@@ -3,16 +3,17 @@ package it.unina.bugboard.controller;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import io.github.palexdev.materialfx.controls.MFXPasswordField;
 import io.github.palexdev.materialfx.controls.MFXTextField;
+import it.unina.bugboard.exception.BugBoardException;
 import it.unina.bugboard.service.AuthService;
 import it.unina.bugboard.util.AlertUtil;
 import it.unina.bugboard.util.SceneManager;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
+import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.ConnectException;
-import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class LoginController {
@@ -30,6 +31,7 @@ public class LoginController {
     @FXML
     public void initialize() {
         loginButton.setOnAction(event -> onLoginClicked());
+        setupEnterKeyHandlers();
     }
 
     private void onLoginClicked() {
@@ -46,15 +48,13 @@ public class LoginController {
 
     // Metodi helper privati
     private void executeLoginTask(String email, String password) {
-        setUiLoadingState(true); // Blocca UI
+        setUiLoadingState(true);
 
         Task<Boolean> loginTask = createWorkerTask(email, password);
 
-        // Definizione callbacks
         loginTask.setOnSucceeded(e -> handleLoginSuccess(loginTask.getValue(), email));
         loginTask.setOnFailed(e -> handleLoginError(loginTask.getException()));
 
-        // Avvio thread background
         new Thread(loginTask).start();
     }
 
@@ -69,7 +69,7 @@ public class LoginController {
     }
 
     private void handleLoginSuccess(boolean isAuthenticated, String email) {
-        setUiLoadingState(false); // Sblocca UI
+        setUiLoadingState(false);
 
         if (isAuthenticated) {
             LOGGER.info(() -> "Login effettuato con successo per: " + email);
@@ -80,13 +80,16 @@ public class LoginController {
     }
 
     private void handleLoginError(Throwable exception) {
-        setUiLoadingState(false); // Sblocca UI
-        LOGGER.log(Level.SEVERE, exception, () -> "Errore backend durante il login");
+        setUiLoadingState(false);
 
-        if (exception instanceof ConnectException) {
-            AlertUtil.showError("Errore di Connessione", "Impossibile connettersi al server. Verifica che sia attivo.");
-        } else {
-            AlertUtil.showError("Errore imprevisto", "Si è verificato un errore tecnico durante il login.");
+        if (exception instanceof BugBoardException) {
+            AlertUtil.showError("Errore", exception.getMessage());
+        }
+        else if (exception instanceof ConnectException) {
+            AlertUtil.showError("Errore di Connessione", "Impossibile contattare il server.");
+        }
+        else {
+            AlertUtil.showError("Errore Imprevisto", "Si è verificato un errore tecnico.");
         }
     }
 
@@ -98,6 +101,16 @@ public class LoginController {
         } catch (IOException e) {
             AlertUtil.showError("Errore Applicazione", "Impossibile caricare la Dashboard. Controlla l'installazione.");
         }
+    }
+
+    private void setupEnterKeyHandlers() {
+        emailField.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) passwordField.requestFocus();
+        });
+
+        passwordField.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) loginButton.fire();
+        });
     }
 
     private boolean isInputInvalid(String email, String password) {

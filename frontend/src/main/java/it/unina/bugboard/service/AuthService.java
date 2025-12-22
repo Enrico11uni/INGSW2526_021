@@ -4,7 +4,10 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import it.unina.bugboard.config.AppConfig;
+import it.unina.bugboard.exception.BugBoardException;
+import it.unina.bugboard.exception.LoginException;
 import it.unina.bugboard.model.Utente;
+import it.unina.bugboard.util.ApiErrorHandler;
 import it.unina.bugboard.util.UtenteSession;
 
 import java.io.IOException;
@@ -20,7 +23,7 @@ public class AuthService {
     private final HttpClient client = HttpClient.newHttpClient();
     private final ObjectMapper mapper = new ObjectMapper();
 
-    public boolean login(String email, String password) throws IOException, InterruptedException {
+    public boolean login(String email, String password) throws IOException, InterruptedException, BugBoardException {
 
         String jsonBody = creaJsonLogin(email, password);
         HttpRequest request = HttpRequest.newBuilder()
@@ -30,52 +33,45 @@ public class AuthService {
                 .build();
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-
-        return elaboraRispostaLogin(response);
+        ApiErrorHandler.handleResponse(response);
+        return elaboraSuccessoLogin(response);
     }
 
-    public void logout(){
+    public void logout() {
         UtenteSession.getInstance().pulisciSessione();
     }
 
-
-    // Metodi privati helper
+    // Metodi helper privati
     private String creaJsonLogin(String email, String password) throws JsonProcessingException {
         Map<String, String> credentials = new HashMap<>();
-        credentials.put("email",email);
-        credentials.put("password",password);
+        credentials.put("email", email);
+        credentials.put("password", password);
         return mapper.writeValueAsString(credentials);
     }
 
-    private boolean elaboraRispostaLogin(HttpResponse<String> response) throws JsonProcessingException {
-        if(response.statusCode()!=200){
-            return false;
-        }
-
+    private boolean elaboraSuccessoLogin(HttpResponse<String> response) throws JsonProcessingException, LoginException {
         JsonNode rootNode = mapper.readTree(response.body());
 
         String token = estraiToken(rootNode);
         Utente utente = estraiUtente(rootNode);
 
-        if(token!=null && !token.isEmpty() && utente!=null){
+        if (isValidLoginData(token, utente)) {
             UtenteSession.getInstance().impostaSessione(utente, token);
             return true;
         }
 
-        return false;
+        throw new LoginException("Risposta del server incompleta: Token o Utente mancanti.");
     }
 
-    private String estraiToken(JsonNode node){
-        if(node.has("token")){
-            return node.get("token").asText();
-        }
-        return null;
+    private boolean isValidLoginData(String token, Utente utente) {
+        return token != null && !token.isEmpty() && utente != null;
     }
 
-    private Utente estraiUtente(JsonNode node) throws JsonProcessingException{
-        if(node.has("utente")){
-            return mapper.treeToValue(node.get("utente"),Utente.class);
-        }
-        return null;
+    private String estraiToken(JsonNode node) {
+        return node.has("token") ? node.get("token").asText() : null;
+    }
+
+    private Utente estraiUtente(JsonNode node) throws JsonProcessingException {
+        return node.has("utente") ? mapper.treeToValue(node.get("utente"), Utente.class) : null;
     }
 }

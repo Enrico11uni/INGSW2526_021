@@ -93,3 +93,21 @@
 .mfx-button:hover {
     -fx-background-color: #f2f2f2;
 }
+
+.login-background {
+    -fx-background-image: url('../icons/backgroundBugBoard.png'); /* Usa la tua immagine di sfondo */
+    -fx-background-size: cover;  /* Copre tutto lo schermo senza bordi bianchi */
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+/* Contenitore centrale per tenere Logo e Form vicini */
+.login-container {
+    -fx-background-color: rgba(255, 255, 255, 0.1); /* Leggero sfondo vetro opzionale */
+    -fx-background-radius: 30px;
+    -fx-border-radius: 30px;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-padding: 40px;
+    /* Effetto ombra per staccarlo dallo sfondo */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 20, 0, 0, 10);
+}
