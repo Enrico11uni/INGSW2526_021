@@ -34,6 +34,8 @@ public class UtenteSession {
         return utente;
     }
 
+    public String getNameUtente(){ return utente.getNome(); }
+
     public String getToken() {
         return token;
     }

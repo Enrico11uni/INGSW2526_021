@@ -1,14 +1,173 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
+<AnchorPane xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="it.unina.bugboard.controller.DashboardController"
-            prefHeight="400.0" prefWidth="600.0">
+            prefHeight="720.0" prefWidth="1200.0"
+            stylesheets="@../styles/LoginStyles.css">
+    <children>
+        <HBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <VBox alignment="TOP_LEFT" spacing="25.0" HBox.hgrow="ALWAYS" prefWidth="900.0">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20" />
+                    </padding>
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="15.0">
+                            <Label text="Home - BugBoard" style="-fx-font-family: 'Poppins Bold'; -fx-font-size: 32px; -fx-text-fill: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.35), 10, 0, 0, 4);"/>
+                            <Region HBox.hgrow="ALWAYS" />
+                            <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                                <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../icons/user_icon.png" />
+                                    </image>
+                                </ImageView>
+                                <MenuButton text="Username" style="-fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 20; -fx-text-fill: white; -fx-font-family: 'Poppins';">
+                                    <items>
+                                        <MenuItem text="Impostazioni" fx:id="settingsMenuItem" />
+                                        <MenuItem text="Logout" fx:id="logoutMenuItem" />
+                                    </items>
+                                </MenuButton>
+                            </HBox>
+                        </HBox>
 
+                        <StackPane prefHeight="180.0" style="-fx-background-color: rgba(255,255,255,0.15); -fx-border-radius: 25; -fx-background-radius: 25; -fx-border-color: rgba(255,255,255,0.35); -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.35), 25, 0, 0, 10);">
+                            <padding>
+                                <Insets all="25.0" />
+                            </padding>
+                            <children>
+                                <VBox alignment="CENTER_LEFT" spacing="6.0">
+                                    <Label text="Totale issue" style="-fx-text-fill: white; -fx-font-size: 18px;"/>
+                                    <Label fx:id="totalIssuesLabel" text="0" style="-fx-font-family: 'Poppins Bold'; -fx-font-size: 56px; -fx-text-fill: white;"/>
+                                </VBox>
+                            </children>
+                        </StackPane>
+
+                        <GridPane hgap="20" vgap="20">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints percentHeight="50" />
+                                <RowConstraints percentHeight="50" />
+                            </rowConstraints>
+                            <children>
+                                <StackPane GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-background-color: #ffb347; -fx-background-radius: 20; -fx-effect: dropshadow(two-pass-box, rgba(0,0,0,0.25), 10, 0, 0, 5);">
+                                    <children>
+                                        <VBox alignment="CENTER_LEFT" spacing="4">
+                                            <padding>
+                                                <Insets top="20" right="20" bottom="20" left="20" />
+                                            </padding>
+                                            <Label text="Issue da risolvere" style="-fx-text-fill: white; -fx-font-size: 16;" />
+                                            <Label fx:id="todoIssuesLabel" text="0" style="-fx-font-family: 'Poppins Bold'; -fx-text-fill: white; -fx-font-size: 34;" />
+                                        </VBox>
+                                    </children>
+                                </StackPane>
+                                <StackPane GridPane.columnIndex="1" GridPane.rowIndex="0" style="-fx-background-color: #4caf50; -fx-background-radius: 20; -fx-effect: dropshadow(two-pass-box, rgba(0,0,0,0.25), 10, 0, 0, 5);">
+                                    <children>
+                                        <VBox alignment="CENTER_LEFT" spacing="4">
+                                            <padding>
+                                                <Insets top="20" right="20" bottom="20" left="20" />
+                                            </padding>
+                                            <Label text="Issue completate" style="-fx-text-fill: white; -fx-font-size: 16;" />
+                                            <Label fx:id="doneIssuesLabel" text="0" style="-fx-font-family: 'Poppins Bold'; -fx-text-fill: white; -fx-font-size: 34;" />
+                                        </VBox>
+                                    </children>
+                                </StackPane>
+                                <StackPane GridPane.columnIndex="2" GridPane.rowIndex="0" style="-fx-background-color: #e53935; -fx-background-radius: 20; -fx-effect: dropshadow(two-pass-box, rgba(0,0,0,0.25), 10, 0, 0, 5);">
+                                    <children>
+                                        <VBox alignment="CENTER_LEFT" spacing="4">
+                                            <padding>
+                                                <Insets top="20" right="20" bottom="20" left="20" />
+                                            </padding>
+                                            <Label text="Bug" style="-fx-text-fill: white; -fx-font-size: 16;" />
+                                            <Label fx:id="bugIssuesLabel" text="0" style="-fx-font-family: 'Poppins Bold'; -fx-text-fill: white; -fx-font-size: 34;" />
+                                        </VBox>
+                                    </children>
+                                </StackPane>
+                                <StackPane GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-background-color: #29b6f6; -fx-background-radius: 20; -fx-effect: dropshadow(two-pass-box, rgba(0,0,0,0.25), 10, 0, 0, 5);">
+                                    <children>
+                                        <VBox alignment="CENTER_LEFT" spacing="4">
+                                            <padding>
+                                                <Insets top="20" right="20" bottom="20" left="20" />
+                                            </padding>
+                                            <Label text="Documentazione" style="-fx-text-fill: white; -fx-font-size: 16;" />
+                                            <Label fx:id="documentationIssuesLabel" text="0" style="-fx-font-family: 'Poppins Bold'; -fx-text-fill: white; -fx-font-size: 34;" />
+                                        </VBox>
+                                    </children>
+                                </StackPane>
+                                <StackPane GridPane.columnIndex="1" GridPane.rowIndex="1" style="-fx-background-color: #ab47bc; -fx-background-radius: 20; -fx-effect: dropshadow(two-pass-box, rgba(0,0,0,0.25), 10, 0, 0, 5);">
+                                    <children>
+                                        <VBox alignment="CENTER_LEFT" spacing="4">
+                                            <padding>
+                                                <Insets top="20" right="20" bottom="20" left="20" />
+                                            </padding>
+                                            <Label text="Question" style="-fx-text-fill: white; -fx-font-size: 16;" />
+                                            <Label fx:id="questionIssuesLabel" text="0" style="-fx-font-family: 'Poppins Bold'; -fx-text-fill: white; -fx-font-size: 34;" />
+                                        </VBox>
+                                    </children>
+                                </StackPane>
+                                <StackPane GridPane.columnIndex="2" GridPane.rowIndex="1" style="-fx-background-color: #ff7043; -fx-background-radius: 20; -fx-effect: dropshadow(two-pass-box, rgba(0,0,0,0.25), 10, 0, 0, 5);">
+                                    <children>
+                                        <VBox alignment="CENTER_LEFT" spacing="4">
+                                            <padding>
+                                                <Insets top="20" right="20" bottom="20" left="20" />
+                                            </padding>
+                                            <Label text="Feature" style="-fx-text-fill: white; -fx-font-size: 16;" />
+                                            <Label fx:id="featureIssuesLabel" text="0" style="-fx-font-family: 'Poppins Bold'; -fx-text-fill: white; -fx-font-size: 34;" />
+                                        </VBox>
+                                    </children>
+                                </StackPane>
+                            </children>
+                        </GridPane>
+
+                        <MFXButton fx:id="reportIssueButton" text="Segnala una issue"
+                                   prefHeight="50" prefWidth="220"
+                                   style="-fx-background-color: white; -fx-background-radius: 25; -fx-text-fill: #333333; -fx-font-size: 16;" />
+                    </children>
+                </VBox>
+
+                <VBox alignment="TOP_CENTER" prefWidth="260.0" spacing="20.0" style="-fx-background-color: rgba(16,16,32,0.92);">
+                    <padding>
+                        <Insets top="30" right="25" bottom="30" left="25" />
+                    </padding>
+                    <children>
+                        <ImageView fitHeight="85" fitWidth="150" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../icons/logo_BugBoard.png" />
+                            </image>
+                            <VBox.margin>
+                                <Insets bottom="10" />
+                            </VBox.margin>
+                        </ImageView>
+                        <Label text="BugBoard" style="-fx-font-family: 'Poppins Bold'; -fx-font-size: 20; -fx-text-fill: white;" />
+                        <Separator />
+                        <MFXButton fx:id="newIssueButton" text="Segnala nuova issue" prefWidth="200" />
+                        <MFXButton fx:id="viewIssuesButton" text="Visualizza issue" prefWidth="200" />
+                        <MFXButton fx:id="myIssuesButton" text="Visualizza proprie issue" prefWidth="200" />
+                        <Region VBox.vgrow="ALWAYS" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
 </AnchorPane>

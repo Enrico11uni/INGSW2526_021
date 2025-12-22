@@ -16,6 +16,8 @@ public interface IssueRepositoryInt extends JpaRepository<Issue, Long> {
 
     boolean existsByTitoloAndReporter(String titolo, Utente reporter);
 
+    long countByStato(StatoIssue stato);
 
+    long countByTipo(Tipologia tipologia);
 
 }

@@ -1,6 +1,7 @@
 package it.unina.bugboard.controller;
 
 import it.unina.bugboard.dto.IssueDTO;
+import it.unina.bugboard.dto.StatsDTO;
 import it.unina.bugboard.model.Priorita;
 import it.unina.bugboard.model.StatoIssue;
 import it.unina.bugboard.model.Tipologia;
@@ -78,6 +79,12 @@ public class IssueController {
     public ResponseEntity<IssueDTO> updateStato(@PathVariable Long idIssue){
         IssueDTO updatedIssue = issueService.modificaStatoIssue(idIssue);
         return ResponseEntity.ok(updatedIssue);
+    }
+
+    @GetMapping("/stats") // Recupero di tutte le stats della dashboard
+    public ResponseEntity<StatsDTO> getStats() {
+        StatsDTO stats = issueService.getStats();
+        return ResponseEntity.ok(stats);
     }
 
 }

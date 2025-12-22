@@ -2,6 +2,7 @@ package it.unina.bugboard.service;
 
 
 import it.unina.bugboard.dto.IssueDTO;
+import it.unina.bugboard.dto.StatsDTO;
 import it.unina.bugboard.exception.ResourceNotFoundException;
 import it.unina.bugboard.exception.ResourceAlreadyExistsException;
 import it.unina.bugboard.exception.PermissionDeniedException;
@@ -102,6 +103,21 @@ public class IssueService {
         issueRepository.delete(issueDaCancellare);
 
         return IssueDTO.fromEntity(issueDaCancellare);
+    }
+
+    // Funzione ausiliaria per calcolare le stats visibili all'interno della dashboard
+    @Transactional(readOnly = true)
+    public StatsDTO getStats(){
+        long total = issueRepository.count();
+        long todo  = issueRepository.countByStato(StatoIssue.TODO);
+        long done = issueRepository.countByStato(StatoIssue.DONE);
+
+        long bugs = issueRepository.countByTipo(Tipologia.BUG);
+        long features = issueRepository.countByTipo(Tipologia.FEATURE);
+        long docs = issueRepository.countByTipo(Tipologia.DOCUMENTATION);
+        long questions = issueRepository.countByTipo(Tipologia.QUESTION);
+
+        return new StatsDTO(total, todo, done, bugs, features, docs, questions);
     }
 
     protected Issue getEntityById(Long id) {

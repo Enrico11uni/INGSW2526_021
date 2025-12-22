@@ -26,15 +26,17 @@ public class UtenteDTO {
 
     public UtenteDTO() {}
 
-    public static UtenteDTO fromEntity(Utente utente) {
-        UtenteDTO dto = new UtenteDTO();
-        dto.setId(utente.getIdUtente());
-        dto.setNome(utente.getNome());
-        dto.setCognome(utente.getCognome());
-        dto.setEmail(utente.getEmail());
-        dto.setRuolo(utente.getRuolo());
+    public UtenteDTO(Long idUtente, String nome, String cognome, String email, String password, Ruolo ruolo) {
+        this.idUtente = idUtente;
+        this.nome = nome;
+        this.cognome = cognome;
+        this.email = email;
+        this.password = password;
+        this.ruolo = ruolo;
+    }
 
-        return dto;
+    public static UtenteDTO fromEntity(Utente utente) {
+        return new UtenteDTO(utente.getIdUtente(), utente.getNome(), utente.getCognome(), utente.getEmail(),null, utente.getRuolo());
     }
 
     // Getter e Setter
