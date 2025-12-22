@@ -31,7 +31,7 @@
 
             <ImageView fitHeight="235.0" fitWidth="371.0" pickOnBounds="true" preserveRatio="true" styleClass="app-laptop" StackPane.alignment="CENTER">
                <image>
-                  <Image url="@../icons/computer_demo.png" />
+                  <Image url="@../icons/computer_login.png" />
                </image>
                <StackPane.margin>
                   <Insets top="85.0" />
