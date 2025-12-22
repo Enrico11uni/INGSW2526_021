@@ -1,5 +1,5 @@
 /* =================================================================
-   1. CONFIGURAZIONE FONT (Uguale al Login)
+   1. CONFIGURAZIONE FONT
 ================================================================= */
 @font-face {
     font-family: 'Poppins';
@@ -68,9 +68,21 @@
     -fx-font-family: 'Poppins Bold';
 }
 
+.card-glass {
+    /* 1. Sfondo Trasparente */
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+
+    /* 2. Bordo sottile bianco semitrasparente */
+    -fx-border-color: rgba(255, 255, 255, 0.3);
+    -fx-border-width: 1.5px;
+
+    /* 3. Arrotondamento */
+    -fx-background-radius: 20px;
+    -fx-border-radius: 20px;
+}
+
 /* =================================================================
    4. COLORI SFUMATURE (Palette "Ocean Depth")
-   Tutti colori freddi, vicini tra loro, molto eleganti.
 ================================================================= */
 
 /* 1. Da Risolvere: Blu Elettrico (Classico) */
@@ -104,7 +116,7 @@
 }
 
 /* =================================================================
-   5. MENU UTENTE (Stile Bottone e Dropdown)
+   5. MENU UTENTE
 ================================================================= */
 
 /* --- A. IL BOTTONE PRINCIPALE --- */
@@ -150,7 +162,6 @@
 
 
 /* --- B. IL MENU A TENDINA (Il Popup) --- */
-/* Questo sovrascrive lo stile di default bianco brutto */
 .context-menu {
     /* Sfondo Scuro Blu/Grigio coerente con la Dashboard */
     -fx-background-color: #1A202E;
@@ -182,7 +193,6 @@
 }
 
 /* --- D. EFFETTO HOVER SULLE VOCI --- */
-/* Quando passi il mouse sopra una voce del menu */
 .menu-item:focused {
     -fx-background-color: #2196F3; /* Blu elettrico come le card */
     -fx-background-radius: 8px;    /* Arrotondato anche l'hover */
@@ -207,17 +217,12 @@
     -fx-background-color: #f5f5f5;
 }
 
-/* ... alla fine del file ... */
-
 /* =================================================================
-   7. SFONDO DASHBOARD (Gestito via CSS)
+   7. SFONDO DASHBOARD
 ================================================================= */
 .dashboard-background {
-    /* Carica l'immagine (i due punti .. servono per uscire dalla cartella styles) */
     -fx-background-image: url('../icons/backgroundBugBoard.png');
 
-    /* "cover" adatta l'immagine per coprire tutto lo spazio senza deformarla */
-    /* Se preferisci che si stiri esattamente: usa 'stretch' al posto di 'cover' */
     -fx-background-size: cover;
 
     -fx-background-position: center center;
