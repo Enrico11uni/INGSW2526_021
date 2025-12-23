@@ -1,5 +1,6 @@
 package it.unina.bugboard.service;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
@@ -15,6 +16,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.util.List;
 
 public class IssueService {
 
@@ -42,6 +44,17 @@ public class IssueService {
         ApiErrorHandler.handleResponse(response);
 
         return mapper.readValue(response.body(), Issue.class);
+    }
+
+    public List<Issue> getAllIssues() throws IOException, InterruptedException, BugBoardException {
+        HttpRequest request = getAuthRequest(BASE_URI)
+                .GET()
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        ApiErrorHandler.handleResponse(response);
+
+        return mapper.readValue(response.body(), new TypeReference<List<Issue>>() {});
     }
 
     // Metodi private helper

@@ -14,7 +14,10 @@ import java.util.logging.Logger;
 public class SceneManager {
 
     private static final Logger LOGGER = Logger.getLogger(SceneManager.class.getName());
+
+    // Percorsi costanti
     private static final String APP_ICON_PATH = "/icons/logo_app_BugBoard.png";
+    private static final String CSS_PATH = "/styles/AppStyles.css"; // <--- NUOVO COSTANTE
 
     private SceneManager() {}
 
@@ -22,6 +25,14 @@ public class SceneManager {
         try {
             Parent root = loadFxml(fxmlPath);
             Scene scene = new Scene(root);
+
+
+            try {
+                String css = Objects.requireNonNull(SceneManager.class.getResource(CSS_PATH)).toExternalForm();
+                scene.getStylesheets().add(css);
+            } catch (Exception e) {
+                LOGGER.warning("Impossibile caricare il CSS globale: " + CSS_PATH);
+            }
 
             stage.setScene(scene);
             stage.setTitle(title);

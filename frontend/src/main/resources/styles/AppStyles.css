@@ -342,3 +342,180 @@
     -fx-font-size: 12px;
     -fx-font-style: italic;
 }
+/* =================================================================
+   9. CONTENT AREA & TABLE CARD
+================================================================= */
+.content-wrapper {
+    -fx-padding: 25 30 30 30;
+}
+
+.table-card {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-border-color: rgba(255, 255, 255, 0.3);
+    -fx-border-width: 1.5px;
+    -fx-background-radius: 20px;
+    -fx-border-radius: 20px;
+    -fx-effect: dropshadow(two-pass-box, rgba(0,0,0,0.25), 10, 0, 0, 4);
+    -fx-padding: 18 18 22 18;
+}
+
+.section-title {
+    -fx-font-family: 'Poppins Bold';
+    -fx-font-size: 22px;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.45), 5, 0, 0, 1);
+}
+
+.section-subtitle {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 16px;
+    -fx-text-fill: rgba(255,255,255,0.85);
+}
+
+.table-hint {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255,255,255,0.7);
+}
+
+.issues-table {
+    -fx-background-color: transparent;
+    -fx-padding: 8 8 12 8;
+    -fx-border-radius: 16px;
+    -fx-background-radius: 16px;
+}
+
+.issues-table .virtual-flow {
+    -fx-background-color: transparent;
+}
+
+.issues-table .mfx-table-row {
+    -fx-background-color: rgba(255,255,255,0.06);
+}
+
+.issues-table .mfx-table-row:selected {
+    -fx-background-color: rgba(79,195,247,0.25);
+}
+
+.issues-table .mfx-table-column {
+    -fx-background-color: rgba(255,255,255,0.18);
+    -fx-border-color: rgba(255,255,255,0.22);
+    -fx-border-width: 0 1px 0 0; /* divider for header */
+    -fx-text-fill: rgba(255,255,255,0.95);
+    -fx-font-family: 'Poppins Bold';
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.issues-table .mfx-table-header {
+    -fx-background-color: rgba(255,255,255,0.18);
+    -fx-border-color: rgba(255,255,255,0.25);
+    -fx-border-width: 0 0 1.5px 0;
+    -fx-background-radius: 14px 14px 0 0;
+}
+
+.issues-table .mfx-table-header .label {
+    -fx-text-fill: rgba(255,255,255,0.95);
+    -fx-font-family: 'Poppins Bold';
+    -fx-font-size: 13px;
+}
+
+.issues-table .mfx-table-row .text {
+    -fx-fill: white;
+}
+
+.issues-table .corner {
+    -fx-background-color: transparent;
+}
+
+.issues-table .column-header-background {
+    -fx-background-color: rgba(12, 14, 20, 0.92);
+    -fx-background-radius: 10 10 0 0;
+}
+
+.issues-table .column-header, .issues-table .filler {
+    -fx-size: 36px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.issues-table .column-header .label {
+    -fx-text-fill: rgba(255,255,255,0.95);
+    -fx-font-family: 'Poppins Bold';
+    -fx-font-size: 13px;
+}
+
+.issues-table .cell {
+    -fx-text-fill: white;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8 10 8 10;
+    -fx-font-family: 'Poppins';
+}
+
+.issues-table .cell:focused {
+    -fx-background-color: rgba(79, 195, 247, 0.2);
+}
+
+.pill-label {
+    -fx-text-fill: white;
+    -fx-font-family: 'Poppins Bold';
+    -fx-font-size: 12px;
+    -fx-padding: 4 10 4 10;
+    -fx-background-radius: 999;
+}
+
+/* Reuse palette from dashboard for status/type pills */
+.pill-todo { -fx-background-color: linear-gradient(to bottom right, #1E88E5, #42A5F5); }
+.pill-done { -fx-background-color: linear-gradient(to bottom right, #039BE5, #29B6F6); }
+.pill-bug { -fx-background-color: linear-gradient(to bottom right, #3949AB, #5C6BC0); }
+.pill-documentation { -fx-background-color: linear-gradient(to bottom right, #00838F, #00ACC1); }
+.pill-question { -fx-background-color: linear-gradient(to bottom right, #00695C, #26A69A); }
+.pill-feature { -fx-background-color: linear-gradient(to bottom right, #1565C0, #1976D2); }
+.pill-priority-high { -fx-background-color: #e53935; }
+.pill-priority-medium { -fx-background-color: #fb8c00; }
+.pill-priority-low { -fx-background-color: #43a047; }
+
+/* =================================================================
+   11. MFX FILTER DIALOG (FORZA BRUTA)
+================================================================= */
+
+/* 1. Sfondo del pannello */
+.mfx-filter-pane {
+    -fx-background-color: #2b2f33 !important;
+    -fx-background-radius: 10px !important;
+    -fx-border-color: rgba(255, 255, 255, 0.2) !important;
+    -fx-border-width: 1px !important;
+    -fx-padding: 15px !important;
+}
+
+/* 2. Etichette (Scritte "Filters", "Active Filters") */
+.mfx-filter-pane .label {
+    -fx-text-fill: white !important;
+    -fx-font-family: 'Poppins' !important;
+}
+
+/* 3. Campi di input e menu a tendina */
+.mfx-filter-pane .mfx-combo-box,
+.mfx-filter-pane .mfx-text-field {
+    -fx-background-color: rgba(0, 0, 0, 0.3) !important;
+    -fx-text-fill: white !important;
+    -fx-border-color: rgba(255,255,255,0.1) !important;
+}
+
+/* 3.1 Testo DENTRO i campi */
+.mfx-filter-pane .mfx-combo-box .text-field,
+.mfx-filter-pane .mfx-text-field .text-field {
+    -fx-text-fill: white !important;
+}
+
+/* 4. Icone (Reset e Spunta) */
+.mfx-filter-pane .mfx-font-icon {
+    -fx-fill: white !important;
+    -fx-icon-color: white !important; /* Alcune versioni usano questo */
+}
+
+/* 5. Bottone viola "Add Filter" -> Lo facciamo Azzurro */
+.mfx-filter-pane .mfx-button {
+    -fx-background-color: #4fc3f7 !important;
+    -fx-text-fill: black !important;
+}
