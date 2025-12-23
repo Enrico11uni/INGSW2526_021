@@ -1,25 +1,27 @@
 package it.unina.bugboard.controller;
 
 import it.unina.bugboard.service.AuthService;
+import it.unina.bugboard.util.AlertUtil;
 import it.unina.bugboard.util.ContentRouter;
 import it.unina.bugboard.util.SceneManager;
+import it.unina.bugboard.util.UtenteSession;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.MenuButton;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 public class MainLayoutController {
 
-    private static final Logger LOGGER = Logger.getLogger(MainLayoutController.class.getName());
     private final AuthService authService = new AuthService();
 
     @FXML
     private StackPane contentArea;
+    @FXML
+    private MenuButton userMenuButton;
 
     @FXML
     public void initialize() {
@@ -35,6 +37,20 @@ public class MainLayoutController {
                 stage.centerOnScreen();
             }
         });
+
+        // 2. Impostiamo il nome utente appena la finestra si apre
+        setUsername();
+    }
+
+    // 3. Metodo helper per cambiare il testo
+    private void setUsername() {
+        String email = UtenteSession.getInstance().getNameUtente();
+
+        if (email != null && !email.isEmpty()) {
+            userMenuButton.setText(email);
+        } else {
+            userMenuButton.setText("Utente"); // Fallback se qualcosa va storto
+        }
     }
 
     @FXML
@@ -43,36 +59,38 @@ public class MainLayoutController {
     }
 
     @FXML
-    private void onViewIssuesClick(ActionEvent event) { // Corretto per matchare l'FXML
-        // Assicurati che questo file esista o cambialo con uno esistente
+    private void onViewIssuesClick(ActionEvent event) {
         ContentRouter.loadView("/view/VisualizzazioneAllIssuesView.fxml");
     }
 
     @FXML
     private void onViewOwnIssuesClick(ActionEvent event) {
-        // Carica la vista delle issue personali
-        // Assicurati che il file si chiami esattamente così nella cartella view
         ContentRouter.loadView("/view/VisualizzazioneOwnIssuesView.fxml");
     }
 
     @FXML
-    private void onNewIssueClick(ActionEvent event) { // Corretto per matchare l'FXML
+    private void onNewIssueClick(ActionEvent event) {
         ContentRouter.loadView("/view/InserimentoIssueView.fxml");
     }
 
     @FXML
     private void onLogoutClick(ActionEvent event) {
         authService.logout();
+
         try {
             Stage stage = (Stage) contentArea.getScene().getWindow();
             stage.setMinWidth(0);
             stage.setMinHeight(0);
             stage.setResizable(false);
+
             SceneManager.switchScene(stage, "/view/LoginView.fxml", "BugBoard - Login", false);
+
             stage.sizeToScene();
             stage.centerOnScreen();
+
         } catch (IOException ex) {
-            LOGGER.log(Level.SEVERE, "Errore logout", ex);
+            AlertUtil.showError("Errore Logout", "Impossibile tornare alla schermata di login.");
+            ex.printStackTrace();
         }
     }
 }

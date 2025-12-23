@@ -1,6 +1,10 @@
 package it.unina.bugboard.util;
 
+import it.unina.bugboard.exception.BugBoardException;
+import javafx.application.Platform;
 import javafx.scene.control.Alert;
+
+import java.net.ConnectException;
 
 public class AlertUtil {
 
@@ -24,5 +28,20 @@ public class AlertUtil {
         alert.setHeaderText(null);
         alert.setContentText(content);
         alert.showAndWait();
+    }
+
+    public static void handleException(Throwable ex) {
+        Platform.runLater(() -> {
+            if (ex instanceof BugBoardException) {
+                showError("Attenzione", ex.getMessage());
+            }
+            else if (ex instanceof ConnectException) {
+                showError("Errore di Connessione", "Impossibile contattare il server. Verifica la tua connessione.");
+            }
+            else {
+                ex.printStackTrace();
+                showError("Errore Imprevisto", "Si è verificato un errore tecnico: " + ex.getMessage());
+            }
+        });
     }
 }

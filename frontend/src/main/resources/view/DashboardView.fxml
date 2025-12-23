@@ -9,10 +9,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane fx:id="rootPane"
-           xmlns="http://javafx.com/javafx/23.0.1"
-           xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="it.unina.bugboard.controller.DashboardController">
+<StackPane fx:id="rootPane" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unina.bugboard.controller.DashboardController">
 
     <VBox spacing="25.0">
         <padding>
@@ -20,8 +17,7 @@
         </padding>
         <children>
 
-            <Label style="-fx-font-family: 'Poppins Bold'; -fx-font-size: 28px; -fx-text-fill: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 5, 0, 0, 2);"
-                   text="Dashboard Overview" />
+            <Label style="-fx-font-family: 'Poppins Bold'; -fx-font-size: 28px; -fx-text-fill: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 5, 0, 0, 2);" text="Dashboard Overview" />
 
             <StackPane prefHeight="160.0" styleClass="stats-card, card-glass">
                 <padding>
@@ -29,10 +25,10 @@
                 </padding>
                 <children>
                     <VBox alignment="CENTER_LEFT" spacing="5.0">
-                        <Label style="-fx-text-fill: white; -fx-font-size: 18px;" text="Totale issue registrate" />
+                        <Label style="-fx-text-fill: white; -fx-font-size: 18px;" text="Total Issue registered" />
                         <Label fx:id="totalIssuesLabel" style="-fx-font-family: 'Poppins Bold'; -fx-font-size: 64px; -fx-text-fill: white;" text="0" />
                     </VBox>
-                    <MFXButton fx:id="reportIssueButton" prefHeight="45" prefWidth="180" styleClass="action-button" text="Segnala Rapida" StackPane.alignment="CENTER_RIGHT" />
+                    <MFXButton fx:id="reportIssueButton" prefHeight="45" prefWidth="180" styleClass="action-button" text="Report quick" StackPane.alignment="CENTER_RIGHT" />
                 </children>
             </StackPane>
 
@@ -49,26 +45,26 @@
                 <children>
                     <StackPane styleClass="stats-card, card-blue-1" GridPane.columnIndex="0" GridPane.rowIndex="0">
                         <VBox alignment="CENTER_LEFT">
-                            <Label styleClass="stats-title" text="Da Risolvere" />
+                            <Label styleClass="stats-title" text="To Do" />
                             <Label fx:id="todoIssuesLabel" styleClass="stats-value" text="0" />
                         </VBox>
                     </StackPane>
                     <StackPane styleClass="stats-card, card-blue-2" GridPane.columnIndex="1" GridPane.rowIndex="0">
                         <VBox alignment="CENTER_LEFT">
-                            <Label styleClass="stats-title" text="Completate" />
+                            <Label styleClass="stats-title" text="Done" />
                             <Label fx:id="doneIssuesLabel" styleClass="stats-value" text="0" />
                         </VBox>
                     </StackPane>
                     <StackPane styleClass="stats-card, card-blue-3" GridPane.columnIndex="2" GridPane.rowIndex="0">
                         <VBox alignment="CENTER_LEFT">
-                            <Label styleClass="stats-title" text="Bug Critici" />
+                            <Label styleClass="stats-title" text="Critical Bugs" />
                             <Label fx:id="bugIssuesLabel" styleClass="stats-value" text="0" />
                         </VBox>
                     </StackPane>
 
                     <StackPane styleClass="stats-card, card-blue-4" GridPane.columnIndex="0" GridPane.rowIndex="1">
                         <VBox alignment="CENTER_LEFT">
-                            <Label styleClass="stats-title" text="Documentazione" />
+                            <Label styleClass="stats-title" text="Documentation" />
                             <Label fx:id="documentationIssuesLabel" styleClass="stats-value" text="0" />
                         </VBox>
                     </StackPane>

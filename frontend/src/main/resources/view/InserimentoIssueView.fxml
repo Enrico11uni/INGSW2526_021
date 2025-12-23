@@ -1,14 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import io.github.palexdev.materialfx.controls.MFXComboBox?>
+<?import io.github.palexdev.materialfx.controls.MFXTextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
+<StackPane fx:id="rootPane" stylesheets="@../styles/AppStyles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unina.bugboard.controller.InserimentoIssueController">
 
-</AnchorPane>
+    <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="500.0" spacing="15.0" styleClass="form-container">
+
+        <Label styleClass="form-title" text="Nuova Segnalazione" />
+        <Label styleClass="form-label" text="Compila i campi per aprire una nuova issue" />
+
+        <VBox spacing="20.0">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+
+            <MFXTextField fx:id="titoloField"
+                          floatMode="DISABLED"
+                          promptText="Titolo della Issue"
+                          prefHeight="45.0"
+                          prefWidth="460.0"
+                          styleClass="mfx-input" />
+
+            <VBox spacing="5.0">
+                <TextArea fx:id="descrizioneArea"
+                          prefHeight="100.0"
+                          promptText="Descrivi il problema dettagliatamente..."
+                          styleClass="custom-text-area"
+                          wrapText="true" />
+            </VBox>
+
+            <HBox spacing="15.0">
+                <MFXComboBox fx:id="tipologiaCombo"
+                             floatMode="DISABLED"
+                             promptText="Tipologia"
+                             prefHeight="45.0"
+                             prefWidth="220.0"
+                             styleClass="mfx-combo"
+                             HBox.hgrow="ALWAYS" />
+
+                <MFXComboBox fx:id="prioritaCombo"
+                             floatMode="DISABLED"
+                             promptText="Priorità"
+                             prefHeight="45.0"
+                             prefWidth="220.0"
+                             styleClass="mfx-combo"
+                             HBox.hgrow="ALWAYS" />
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+                <MFXButton fx:id="uploadButton" buttonType="RAISED" prefHeight="45.0" prefWidth="160.0" styleClass="button-field-style" text="Carica Immagine" />
+                <Label fx:id="nomeFileLabel" styleClass="file-name-label" text="Nessun file" />
+                <ImageView fx:id="anteprimaImmagine" fitHeight="45.0" fitWidth="45.0" preserveRatio="true" visible="false" />
+            </HBox>
+
+        </VBox>
+
+        <MFXButton fx:id="creaButton" buttonType="RAISED" prefHeight="50.0" prefWidth="250.0" styleClass="button-field-style, submit-button" text="CREA ISSUE">
+            <VBox.margin>
+                <Insets top="10.0" />
+            </VBox.margin>
+        </MFXButton>
+
+    </VBox>
+</StackPane>
