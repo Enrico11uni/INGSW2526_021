@@ -40,6 +40,8 @@
 
                 <MFXButton fx:id="viewIssuesBtn" styleClass="nav-button" text="TUTTE LE ISSUE" onAction="#onViewIssuesClick"/>
 
+                <MFXButton fx:id="viewOwnIssuesBtn" styleClass="nav-button" text="LE MIE ISSUE" onAction="#onViewOwnIssuesClick"/>
+
                 <MFXButton fx:id="newIssueBtn" styleClass="nav-button" text="NUOVA ISSUE" onAction="#onNewIssueClick"/>
 
                 <Region HBox.hgrow="ALWAYS" />
