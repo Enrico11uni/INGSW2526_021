@@ -1,54 +1,58 @@
 package it.unina.bugboard.controller;
 
-import it.unina.bugboard.service.AuthService;
-import it.unina.bugboard.util.AlertUtil;
-import it.unina.bugboard.util.SceneManager;
-import javafx.application.Platform;
+import io.github.palexdev.materialfx.controls.MFXButton;
+import it.unina.bugboard.util.ContentRouter;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
-import javafx.stage.Stage;
-import javafx.scene.control.MenuItem;
-
-
-import java.io.IOException;
 
 public class DashboardController {
 
-    private final AuthService authService = new AuthService();
-
     @FXML
     private StackPane rootPane;
-    @FXML
-    private MenuItem logoutMenuItem;
+
+    // Card Grande Totale
+    @FXML private Label totalIssuesLabel;
+    @FXML private MFXButton reportIssueButton;
+
+    // Card Piccole (Griglia)
+    @FXML private Label todoIssuesLabel;
+    @FXML private Label doneIssuesLabel;
+    @FXML private Label bugIssuesLabel;
+    @FXML private Label documentationIssuesLabel;
+    @FXML private Label questionIssuesLabel;
+    @FXML private Label featureIssuesLabel;
 
     @FXML
     public void initialize() {
-        logoutMenuItem.setOnAction(event -> onLogoutClicked());
+        // Qui inizializzi solo i dati della dashboard.
+        // Non gestire più Logout o dimensioni finestra qui.
 
-        Platform.runLater(() -> {
-            Stage stage = (Stage) rootPane.getScene().getWindow();
-            stage.setResizable(true);
-            stage.setMinWidth(1100);
-            stage.setMinHeight(700);
-            stage.centerOnScreen();
-        });
+        loadDashboardData();
+
+        // Setup eventuale bottone "Segnala Rapida" presente nella Dashboard
+        if (reportIssueButton != null) {
+            reportIssueButton.setOnAction(event -> {
+                ContentRouter.loadView("/view/InserimentoIssueView.fxml");
+            });        }
     }
 
-    private void onLogoutClicked() {
-        authService.logout();
+    private void loadDashboardData() {
+        // TODO: In futuro chiamerai il Service per avere i numeri veri
+        // Per ora mettiamo dei placeholder per vedere che funziona
 
-        try {
-            Stage stage = (Stage) rootPane.getScene().getWindow();
-            stage.setMinWidth(0);
-            stage.setMinHeight(0);
-            stage.setResizable(false);
+        setLabelText(totalIssuesLabel, "0");
+        setLabelText(todoIssuesLabel, "0");
+        setLabelText(doneIssuesLabel, "0");
+        setLabelText(bugIssuesLabel, "0");
+        setLabelText(documentationIssuesLabel, "0");
+        setLabelText(questionIssuesLabel, "0");
+        setLabelText(featureIssuesLabel, "0");
+    }
 
-            SceneManager.switchScene(stage, "/view/LoginView.fxml", "BugBoard - Login", false);
-            stage.sizeToScene();
-            stage.centerOnScreen();
-
-        } catch (IOException e) {
-            AlertUtil.showError("Errore", "Impossibile tornare al login: " + e.getMessage());
+    private void setLabelText(Label label, String text) {
+        if (label != null) {
+            label.setText(text);
         }
     }
 }
