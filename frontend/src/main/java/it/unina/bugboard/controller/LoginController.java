@@ -21,7 +21,7 @@ public class LoginController {
     private static final Logger LOGGER = Logger.getLogger(LoginController.class.getName());
     private final AuthService authService = new AuthService();
 
-    private static final String DASHBOARD_VIEW = "/view/DashboardView.fxml";
+    //private static final String DASHBOARD_VIEW = "/view/DashboardView.fxml";
     private static final String DASHBOARD_TITLE = "BugBoard - Dashboard";
 
     @FXML private MFXTextField emailField;
@@ -96,7 +96,7 @@ public class LoginController {
     private void navigateToDashboard() {
         try {
             Stage currentStage = (Stage) loginButton.getScene().getWindow();
-            SceneManager.switchScene(currentStage, DASHBOARD_VIEW, DASHBOARD_TITLE, true);
+            SceneManager.switchScene(currentStage, "/view/MainLayout.fxml", DASHBOARD_TITLE, true);
 
         } catch (IOException e) {
             AlertUtil.showError("Errore Applicazione", "Impossibile caricare la Dashboard. Controlla l'installazione.");

@@ -9,6 +9,7 @@ module bugboard {
 
     requires java.net.http;
     requires java.logging;
+    requires javafx.graphics;
 
     opens it.unina.bugboard to javafx.fxml;
 
