@@ -3,137 +3,89 @@
 <?import io.github.palexdev.materialfx.controls.MFXButton?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.MenuButton?>
-<?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.effect.DropShadow?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane fx:id="rootPane" xmlns="http://javafx.com/javafx/23.0.1"
+<StackPane fx:id="rootPane"
+           xmlns="http://javafx.com/javafx/23.0.1"
            xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="it.unina.bugboard.controller.DashboardController"
-           prefHeight="550.0" prefWidth="850.0"
-           styleClass="dashboard-background"
-           stylesheets="@../styles/DashboardStyles.css">
+           fx:controller="it.unina.bugboard.controller.DashboardController">
 
-    <VBox spacing="0">
-        <HBox alignment="CENTER_LEFT" prefHeight="90.0" spacing="20.0" styleClass="navbar">
-            <children>
-                <ImageView fitHeight="63.0" fitWidth="106.0" pickOnBounds="true" preserveRatio="true">
-                    <image>
-                        <Image url="@../icons/logo_dashboard_coccinella.png" />
-                    </image>
-                    <effect>
-                        <javafx.scene.effect.DropShadow color="rgba(0,0,0,0.4)" radius="10" />
-                    </effect>
-                </ImageView>
+    <VBox spacing="25.0">
+        <padding>
+            <Insets bottom="30" left="40" right="40" top="30" />
+        </padding>
+        <children>
 
-                <Label styleClass="nav-logo-text" text="BugBoard" />
+            <Label style="-fx-font-family: 'Poppins Bold'; -fx-font-size: 28px; -fx-text-fill: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 5, 0, 0, 2);"
+                   text="Dashboard Overview" />
 
-                <Region prefWidth="30.0" />
+            <StackPane prefHeight="160.0" styleClass="stats-card, card-glass">
+                <padding>
+                    <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+                </padding>
+                <children>
+                    <VBox alignment="CENTER_LEFT" spacing="5.0">
+                        <Label style="-fx-text-fill: white; -fx-font-size: 18px;" text="Totale issue registrate" />
+                        <Label fx:id="totalIssuesLabel" style="-fx-font-family: 'Poppins Bold'; -fx-font-size: 64px; -fx-text-fill: white;" text="0" />
+                    </VBox>
+                    <MFXButton fx:id="reportIssueButton" prefHeight="45" prefWidth="180" styleClass="action-button" text="Segnala Rapida" StackPane.alignment="CENTER_RIGHT" />
+                </children>
+            </StackPane>
 
-                <MFXButton fx:id="newIssueButton" styleClass="nav-button" text="NUOVA ISSUE" />
-                <MFXButton fx:id="viewIssuesButton" styleClass="nav-button" text="TUTTE LE ISSUE" />
-                <MFXButton fx:id="myIssuesButton" styleClass="nav-button" text="LE MIE ISSUE" />
-
-                <Region HBox.hgrow="ALWAYS" />
-
-                <HBox alignment="CENTER_RIGHT" spacing="15.0">
-                    <ImageView fitHeight="59.0" fitWidth="89.0" pickOnBounds="true" preserveRatio="true">
-                        <image>
-                            <Image url="@../icons/user_icon.png" />
-                        </image>
-                    </ImageView>
-
-                    <MenuButton styleClass="user-menu-button" text="Username">
-                        <items>
-                            <MenuItem fx:id="settingsMenuItem" text="Impostazioni" />
-                            <MenuItem fx:id="logoutMenuItem" text="Logout" />
-                        </items>
-                    </MenuButton>
-                </HBox>
-            </children>
-        </HBox>
-
-        <VBox spacing="25.0" VBox.vgrow="ALWAYS">
-            <padding>
-                <Insets bottom="30" left="40" right="40" top="30" />
-            </padding>
-            <children>
-
-                <Label style="-fx-font-family: 'Poppins Bold'; -fx-font-size: 28px; -fx-text-fill: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 5, 0, 0, 2);" text="Dashboard Overview" />
-
-                <StackPane prefHeight="160.0" styleClass="stats-card, card-glass">
-                    <padding>
-                        <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
-                    </padding>
-                    <children>
-                        <VBox alignment="CENTER_LEFT" spacing="5.0">
-                            <Label style="-fx-text-fill: white; -fx-font-size: 18px;" text="Totale issue registrate" />
-                            <Label fx:id="totalIssuesLabel" style="-fx-font-family: 'Poppins Bold'; -fx-font-size: 64px; -fx-text-fill: white;" text="0" />
+            <GridPane hgap="25" vgap="25" VBox.vgrow="ALWAYS">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33" />
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33" />
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33" />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints percentHeight="50" />
+                    <RowConstraints percentHeight="50" />
+                </rowConstraints>
+                <children>
+                    <StackPane styleClass="stats-card, card-blue-1" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <VBox alignment="CENTER_LEFT">
+                            <Label styleClass="stats-title" text="Da Risolvere" />
+                            <Label fx:id="todoIssuesLabel" styleClass="stats-value" text="0" />
                         </VBox>
-                        <MFXButton fx:id="reportIssueButton" prefHeight="45" prefWidth="180" styleClass="action-button" text="Segnala Rapida" StackPane.alignment="CENTER_RIGHT" />
-                    </children>
-                </StackPane>
+                    </StackPane>
+                    <StackPane styleClass="stats-card, card-blue-2" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <VBox alignment="CENTER_LEFT">
+                            <Label styleClass="stats-title" text="Completate" />
+                            <Label fx:id="doneIssuesLabel" styleClass="stats-value" text="0" />
+                        </VBox>
+                    </StackPane>
+                    <StackPane styleClass="stats-card, card-blue-3" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                        <VBox alignment="CENTER_LEFT">
+                            <Label styleClass="stats-title" text="Bug Critici" />
+                            <Label fx:id="bugIssuesLabel" styleClass="stats-value" text="0" />
+                        </VBox>
+                    </StackPane>
 
-                <GridPane hgap="25" vgap="25" VBox.vgrow="ALWAYS">
-                    <columnConstraints>
-                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33" />
-                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33" />
-                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33" />
-                    </columnConstraints>
-                    <rowConstraints>
-                        <RowConstraints percentHeight="50" />
-                        <RowConstraints percentHeight="50" />
-                    </rowConstraints>
-                    <children>
-                        <StackPane styleClass="stats-card, card-blue-1" GridPane.columnIndex="0" GridPane.rowIndex="0">
-                            <VBox alignment="CENTER_LEFT">
-                                <Label styleClass="stats-title" text="Da Risolvere" />
-                                <Label fx:id="todoIssuesLabel" styleClass="stats-value" text="0" />
-                            </VBox>
-                        </StackPane>
-                        <StackPane styleClass="stats-card, card-blue-2" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                            <VBox alignment="CENTER_LEFT">
-                                <Label styleClass="stats-title" text="Completate" />
-                                <Label fx:id="doneIssuesLabel" styleClass="stats-value" text="0" />
-                            </VBox>
-                        </StackPane>
-                        <StackPane styleClass="stats-card, card-blue-3" GridPane.columnIndex="2" GridPane.rowIndex="0">
-                            <VBox alignment="CENTER_LEFT">
-                                <Label styleClass="stats-title" text="Bug Critici" />
-                                <Label fx:id="bugIssuesLabel" styleClass="stats-value" text="0" />
-                            </VBox>
-                        </StackPane>
-
-                        <StackPane styleClass="stats-card, card-blue-4" GridPane.columnIndex="0" GridPane.rowIndex="1">
-                            <VBox alignment="CENTER_LEFT">
-                                <Label styleClass="stats-title" text="Documentazione" />
-                                <Label fx:id="documentationIssuesLabel" styleClass="stats-value" text="0" />
-                            </VBox>
-                        </StackPane>
-                        <StackPane styleClass="stats-card, card-blue-5" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                            <VBox alignment="CENTER_LEFT">
-                                <Label styleClass="stats-title" text="Questions" />
-                                <Label fx:id="questionIssuesLabel" styleClass="stats-value" text="0" />
-                            </VBox>
-                        </StackPane>
-                        <StackPane styleClass="stats-card, card-blue-6" GridPane.columnIndex="2" GridPane.rowIndex="1">
-                            <VBox alignment="CENTER_LEFT">
-                                <Label styleClass="stats-title" text="Features" />
-                                <Label fx:id="featureIssuesLabel" styleClass="stats-value" text="0" />
-                            </VBox>
-                        </StackPane>
-                    </children>
-                </GridPane>
-            </children>
-        </VBox>
+                    <StackPane styleClass="stats-card, card-blue-4" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <VBox alignment="CENTER_LEFT">
+                            <Label styleClass="stats-title" text="Documentazione" />
+                            <Label fx:id="documentationIssuesLabel" styleClass="stats-value" text="0" />
+                        </VBox>
+                    </StackPane>
+                    <StackPane styleClass="stats-card, card-blue-5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <VBox alignment="CENTER_LEFT">
+                            <Label styleClass="stats-title" text="Questions" />
+                            <Label fx:id="questionIssuesLabel" styleClass="stats-value" text="0" />
+                        </VBox>
+                    </StackPane>
+                    <StackPane styleClass="stats-card, card-blue-6" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                        <VBox alignment="CENTER_LEFT">
+                            <Label styleClass="stats-title" text="Features" />
+                            <Label fx:id="featureIssuesLabel" styleClass="stats-value" text="0" />
+                        </VBox>
+                    </StackPane>
+                </children>
+            </GridPane>
+        </children>
     </VBox>
 </StackPane>
