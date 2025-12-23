@@ -1,21 +1,22 @@
 package it.unina.bugboard.controller;
 
 import io.github.palexdev.materialfx.controls.MFXButton;
-import it.unina.bugboard.exception.BugBoardException;
 import it.unina.bugboard.model.DashboardStats;
 import it.unina.bugboard.service.DashboardService;
 import it.unina.bugboard.util.AlertUtil;
+import it.unina.bugboard.util.AnimationUtil;
 import it.unina.bugboard.util.ContentRouter;
+import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
 
-import java.net.ConnectException;
-
-public class DashboardController{
+public class DashboardController {
 
     private final DashboardService dashboardService = new DashboardService();
 
+    @FXML private StackPane rootPane;
     @FXML private Label totalIssuesLabel;
     @FXML private Label todoIssuesLabel;
     @FXML private Label doneIssuesLabel;
@@ -29,10 +30,10 @@ public class DashboardController{
     @FXML
     public void initialize() {
         loadDashboardData();
-
-        reportIssueButton.setOnAction( event -> {
+        reportIssueButton.setOnAction(event -> {
             ContentRouter.loadView("/view/InserimentoIssueView.fxml");
         });
+        Platform.runLater(() -> AnimationUtil.playEntranceAnimation(rootPane));
     }
 
     // Metodi helper privati
@@ -46,17 +47,16 @@ public class DashboardController{
     }
 
     private Task<DashboardStats> createWorkerTask() {
-        return new Task<>(){
+        return new Task<>() {
             @Override
-            protected DashboardStats call() throws Exception{ // il controllo viene passato al service che lancia le eccezioni personalizzate
+            protected DashboardStats call() throws Exception {
                 return dashboardService.getDashboardStats();
             }
         };
     }
 
-    private void updateUI(DashboardStats stats){
-        if(stats == null)
-            return;
+    private void updateUI(DashboardStats stats) {
+        if (stats == null) return;
 
         totalIssuesLabel.setText(String.valueOf(stats.getTotalIssues()));
         todoIssuesLabel.setText(String.valueOf(stats.getTodoIssues()));
@@ -68,16 +68,7 @@ public class DashboardController{
     }
 
     private void handleError(Throwable exception) {
-        // Qui gestiamo le tue eccezioni personalizzate
-        if (exception instanceof BugBoardException) {
-            AlertUtil.showError("Errore Dati", exception.getMessage());
-        } else if (exception instanceof ConnectException) {
-            AlertUtil.showError("Errore di Connessione", "Impossibile contattare il server.");
-        } else {
-            AlertUtil.showError("Errore Imprevisto", "Errore nel caricamento dashboard: " + exception.getMessage());
-        }
-        // Imposta un valore di default visivo per indicare errore
+        AlertUtil.handleException(exception);
         totalIssuesLabel.setText("-");
     }
-
 }

@@ -12,13 +12,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 
-<BorderPane fx:id="mainLayoutRoot"
-            prefHeight="600.0" prefWidth="900.0"
-            styleClass="dashboard-background"
-            stylesheets="@../styles/AppStyles.css"
-            xmlns="http://javafx.com/javafx/23.0.1"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="it.unina.bugboard.controller.MainLayoutController">
+<BorderPane fx:id="mainLayoutRoot" prefHeight="600.0" prefWidth="900.0" styleClass="dashboard-background" stylesheets="@../styles/AppStyles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unina.bugboard.controller.MainLayoutController">
 
     <top>
         <HBox alignment="CENTER_LEFT" prefHeight="90.0" spacing="20.0" styleClass="navbar">
@@ -36,13 +30,13 @@
 
                 <Region prefWidth="30.0" />
 
-                <MFXButton fx:id="dashboardBtn" styleClass="nav-button" text="DASHBOARD" onAction="#onDashboardClick"/>
+                <MFXButton fx:id="dashboardBtn" onAction="#onDashboardClick" styleClass="nav-button" text="DASHBOARD" />
 
-                <MFXButton fx:id="viewIssuesBtn" styleClass="nav-button" text="TUTTE LE ISSUE" onAction="#onViewIssuesClick"/>
+                <MFXButton fx:id="viewIssuesBtn" onAction="#onViewIssuesClick" styleClass="nav-button" text="ALL ISSUES" />
 
-                <MFXButton fx:id="viewOwnIssuesBtn" styleClass="nav-button" text="LE MIE ISSUE" onAction="#onViewOwnIssuesClick"/>
+                <MFXButton fx:id="viewOwnIssuesBtn" onAction="#onViewOwnIssuesClick" styleClass="nav-button" text="MY ISSUES" />
 
-                <MFXButton fx:id="newIssueBtn" styleClass="nav-button" text="NUOVA ISSUE" onAction="#onNewIssueClick"/>
+                <MFXButton fx:id="newIssueBtn" onAction="#onNewIssueClick" styleClass="nav-button" text="NEW ISSUE" />
 
                 <Region HBox.hgrow="ALWAYS" />
 
@@ -53,10 +47,10 @@
                         </image>
                     </ImageView>
 
-                    <MenuButton styleClass="user-menu-button" text="Username">
+                    <MenuButton fx:id="userMenuButton" styleClass="user-menu-button" text="Username">
                         <items>
-                            <MenuItem fx:id="settingsMenuItem" text="Impostazioni" />
-                            <MenuItem fx:id="logoutMenuItem" text="Logout" onAction="#onLogoutClick"/>
+                            <MenuItem fx:id="settingsMenuItem" text="Settings" />
+                            <MenuItem fx:id="logoutMenuItem" onAction="#onLogoutClick" text="Logout" />
                         </items>
                     </MenuButton>
                 </HBox>

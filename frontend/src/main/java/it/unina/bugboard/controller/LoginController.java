@@ -3,17 +3,18 @@ package it.unina.bugboard.controller;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import io.github.palexdev.materialfx.controls.MFXPasswordField;
 import io.github.palexdev.materialfx.controls.MFXTextField;
-import it.unina.bugboard.exception.BugBoardException;
 import it.unina.bugboard.service.AuthService;
 import it.unina.bugboard.util.AlertUtil;
+import it.unina.bugboard.util.AnimationUtil;
 import it.unina.bugboard.util.SceneManager;
+import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.input.KeyCode;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.net.ConnectException;
 import java.util.logging.Logger;
 
 public class LoginController {
@@ -24,6 +25,7 @@ public class LoginController {
     private static final String MAIN_LAYOUT_FXML = "/view/MainLayout.fxml";
     private static final String HOME_TITLE = "BugBoard - Dashboard";
 
+    @FXML private StackPane rootPane;
     @FXML private MFXTextField emailField;
     @FXML private MFXPasswordField passwordField;
     @FXML private MFXButton loginButton;
@@ -32,8 +34,10 @@ public class LoginController {
     public void initialize() {
         loginButton.setOnAction(event -> onLoginClicked());
         setupEnterKeyHandlers();
+        Platform.runLater(() -> AnimationUtil.playEntranceAnimation(rootPane));
     }
 
+    // Metodi helper private
     private void onLoginClicked() {
         String email = emailField.getText();
         String password = passwordField.getText();
@@ -42,14 +46,11 @@ public class LoginController {
             AlertUtil.showWarning("Campi mancanti", "Per favore inserisci email e password.");
             return;
         }
-
         executeLoginTask(email, password);
     }
 
-    // Metodi helper privati
     private void executeLoginTask(String email, String password) {
         setUiLoadingState(true);
-
         Task<Boolean> loginTask = createWorkerTask(email, password);
 
         loginTask.setOnSucceeded(e -> handleLoginSuccess(loginTask.getValue(), email));
@@ -62,7 +63,6 @@ public class LoginController {
         return new Task<>() {
             @Override
             protected Boolean call() throws Exception {
-                // Chiamata bloccante al servizio di backend
                 return authService.login(email, password);
             }
         };
@@ -70,9 +70,8 @@ public class LoginController {
 
     private void handleLoginSuccess(boolean isAuthenticated, String email) {
         setUiLoadingState(false);
-
         if (isAuthenticated) {
-            LOGGER.info(() -> "Login effettuato con successo per: " + email);
+            LOGGER.info(() -> "Login effettuato: " + email);
             navigateToDashboard();
         } else {
             AlertUtil.showError("Accesso Negato", "Email o password non corretti.");
@@ -81,25 +80,16 @@ public class LoginController {
 
     private void handleLoginError(Throwable exception) {
         setUiLoadingState(false);
-
-        if (exception instanceof BugBoardException) {
-            AlertUtil.showError("Errore", exception.getMessage());
-        }
-        else if (exception instanceof ConnectException) {
-            AlertUtil.showError("Errore di Connessione", "Impossibile contattare il server.");
-        }
-        else {
-            AlertUtil.showError("Errore Imprevisto", "Si è verificato un errore tecnico.");
-        }
+        AlertUtil.handleException(exception);
     }
 
     private void navigateToDashboard() {
         try {
             Stage currentStage = (Stage) loginButton.getScene().getWindow();
             SceneManager.switchScene(currentStage, MAIN_LAYOUT_FXML, HOME_TITLE, true);
-
         } catch (IOException e) {
-            AlertUtil.showError("Errore Applicazione", "Impossibile caricare la Dashboard. Controlla l'installazione.");
+            AlertUtil.showError("Errore Applicazione", "Impossibile caricare la Dashboard.");
+            e.printStackTrace(); // Utile per debug console
         }
     }
 
@@ -107,7 +97,6 @@ public class LoginController {
         emailField.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) passwordField.requestFocus();
         });
-
         passwordField.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) loginButton.fire();
         });

@@ -228,3 +228,117 @@
     -fx-background-position: center center;
     -fx-background-repeat: no-repeat;
 }
+
+/* =================================================================
+   8. FORM GLASS & UNIFORM FIELDS
+================================================================= */
+
+/* Contenitore Principale (Card Trasparente) */
+.form-container {
+    -fx-background-color: rgba(255, 255, 255, 0.15); /* Effetto Vetro */
+    -fx-border-color: rgba(255, 255, 255, 0.3);
+    -fx-border-width: 1px;
+    -fx-background-radius: 20px;
+    -fx-border-radius: 20px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 20, 0, 0, 5);
+    -fx-padding: 30;
+}
+
+.form-title {
+    -fx-text-fill: white;
+    -fx-font-family: 'Poppins Bold';
+    -fx-font-size: 22px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 5, 0, 0, 2);
+}
+
+.form-label {
+    -fx-text-fill: #e0e0e0;
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 12px;
+}
+
+/* --- STILE UNIFICATO PER TUTTI I CAMPI (Input, Combo, TextArea, Bottoni) --- */
+
+/* --- 1. MFX TextField & ComboBox --- */
+.mfx-input, .mfx-combo {
+    -fx-text-fill: white;
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 14px;
+
+    -mfx-main: #90caf9;
+    -mfx-focus: #4fc3f7;
+
+    /* SFONDO SCURO UNIFORME */
+    -fx-background-color: rgba(0, 0, 0, 0.3);
+    -fx-background-radius: 8px 8px 0 0;
+    -fx-border-color: transparent;
+}
+
+.mfx-input .text-field, .mfx-combo .text-field {
+    -fx-text-fill: white !important;
+    /* Colore del placeholder (grigio trasparente 50%) */
+    -fx-prompt-text-fill: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* 2. Custom TextArea (Ora identica agli altri) */
+.custom-text-area {
+    -fx-background-color: rgba(0, 0, 0, 0.3); /* Stesso sfondo degli input */
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: rgba(255, 255, 255, 0.5);
+
+    -fx-border-color: #B0BEC5; /* Bordo grigio chiaro come base */
+    -fx-border-width: 0 0 1px 0; /* Solo bordo inferiore per stile Material */
+    -fx-background-radius: 8px 8px 0 0;
+    -fx-border-radius: 0;
+
+    -fx-padding: 8;
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 14px;
+}
+.custom-text-area:focused {
+    -fx-border-color: #4fc3f7; /* Azzurro quando attivo */
+    -fx-border-width: 0 0 2px 0;
+    -fx-background-color: rgba(0, 0, 0, 0.4);
+}
+.custom-text-area .content { -fx-background-color: transparent; }
+.custom-text-area .viewport { -fx-background-color: transparent; }
+
+
+/* 3. Bottoni Stile "Field" (Upload e Crea) */
+.button-field-style {
+    -fx-background-color: rgba(0, 0, 0, 0.3); /* Stesso sfondo */
+    -fx-text-fill: white;
+    -fx-font-family: 'Poppins Bold';
+    -fx-font-size: 14px;
+
+    -fx-border-color: #B0BEC5;
+    -fx-border-width: 1px;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+
+    -fx-cursor: hand;
+    -fx-alignment: CENTER;
+}
+
+.button-field-style:hover {
+    -fx-border-color: #4fc3f7; /* Bordo azzurro all'hover */
+    -fx-background-color: rgba(0, 0, 0, 0.4); /* Leggermente più scuro */
+    -fx-effect: dropshadow(three-pass-box, rgba(79, 195, 247, 0.4), 8, 0, 0, 0);
+}
+
+/* Bottone Submit (Crea Issue) - Un tocco di azzurro in più all'hover */
+.submit-button {
+    /* Eredita lo stile base sopra, ma specifichiamo override se servono */
+    -fx-font-size: 16px;
+}
+.submit-button:hover {
+    -fx-background-color: rgba(79, 195, 247, 0.2); /* Sfondo azzurrino trasparente */
+    -fx-border-color: #4fc3f7;
+}
+
+.file-name-label {
+    -fx-text-fill: #e0e0e0;
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+}

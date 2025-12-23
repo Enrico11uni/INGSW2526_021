@@ -1,0 +1,149 @@
+package it.unina.bugboard.controller;
+
+import io.github.palexdev.materialfx.controls.MFXButton;
+import io.github.palexdev.materialfx.controls.MFXComboBox;
+import io.github.palexdev.materialfx.controls.MFXTextField;
+import it.unina.bugboard.model.Issue;
+import it.unina.bugboard.model.Priorita;
+import it.unina.bugboard.model.Tipologia;
+import it.unina.bugboard.service.IssueService;
+import it.unina.bugboard.util.AlertUtil;
+import it.unina.bugboard.util.AnimationUtil;
+import it.unina.bugboard.util.ContentRouter;
+import javafx.application.Platform;
+import javafx.collections.FXCollections;
+import javafx.concurrent.Task;
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+
+public class InserimentoIssueController {
+
+    private final IssueService issueService = new IssueService();
+
+    @FXML private StackPane rootPane;
+    @FXML private MFXTextField titoloField;
+    @FXML private TextArea descrizioneArea;
+    @FXML private MFXComboBox<Tipologia> tipologiaCombo;
+    @FXML private MFXComboBox<Priorita> prioritaCombo;
+    @FXML private MFXButton uploadButton;
+    @FXML private Label nomeFileLabel;
+    @FXML private ImageView anteprimaImmagine;
+    @FXML private MFXButton creaButton;
+
+    private byte[] immagineBytes = null;
+
+    @FXML
+    public void initialize() {
+        loadComboData();
+        setupListeners();
+        Platform.runLater(() -> AnimationUtil.playEntranceAnimation(rootPane));
+    }
+
+    // Metodi helper private
+    private void loadComboData() {
+        tipologiaCombo.setItems(FXCollections.observableArrayList(Tipologia.values()));
+        prioritaCombo.setItems(FXCollections.observableArrayList(Priorita.values()));
+    }
+
+    private void setupListeners() {
+        uploadButton.setOnAction(e -> handleImageUpload());
+        creaButton.setOnAction(e -> handleIssueCreation());
+    }
+
+    private void handleImageUpload() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Seleziona Immagine");
+        fileChooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("Immagini", "*.png", "*.jpg", "*.jpeg", "*.gif")
+        );
+
+        Stage stage = (Stage) uploadButton.getScene().getWindow();
+        File file = fileChooser.showOpenDialog(stage);
+
+        if (file == null) return;
+
+        try {
+            this.immagineBytes = Files.readAllBytes(file.toPath());
+            nomeFileLabel.setText(file.getName());
+            anteprimaImmagine.setImage(new Image(new ByteArrayInputStream(this.immagineBytes)));
+            anteprimaImmagine.setVisible(true);
+        } catch (IOException ex) {
+            AlertUtil.showError("Errore File", "Impossibile leggere il file selezionato.");
+            ex.printStackTrace();
+        }
+    }
+
+    private void handleIssueCreation() {
+        if (!isInputValid()) return;
+
+        setProcessingState(true);
+        Issue issue = buildIssueFromForm();
+        startIssueCreationTask(issue);
+    }
+
+    private Issue buildIssueFromForm() {
+        Issue issue = new Issue();
+        issue.setTitolo(titoloField.getText());
+        issue.setDescrizione(descrizioneArea.getText());
+        issue.setTipo(tipologiaCombo.getValue());
+        issue.setPriorita(prioritaCombo.getValue());
+        issue.setImmagine(immagineBytes);
+        return issue;
+    }
+
+    private void startIssueCreationTask(Issue issue) {
+        Task<Issue> task = new Task<>() {
+            @Override
+            protected Issue call() throws Exception {
+                return issueService.createIssue(issue);
+            }
+        };
+
+        task.setOnSucceeded(e -> onCreationSuccess());
+        task.setOnFailed(e -> onCreationFailure(task.getException()));
+
+        new Thread(task).start();
+    }
+
+    private void onCreationSuccess() {
+        AlertUtil.showInfo("Successo", "Issue creata correttamente!");
+        ContentRouter.loadView("/view/DashboardView.fxml");
+    }
+
+    private void onCreationFailure(Throwable ex) {
+        setProcessingState(false);
+        AlertUtil.handleException(ex);
+    }
+
+    private boolean isInputValid() {
+        if (isNullOrEmpty(titoloField.getText()) ||
+                isNullOrEmpty(descrizioneArea.getText()) ||
+                tipologiaCombo.getValue() == null ||
+                prioritaCombo.getValue() == null) {
+
+            AlertUtil.showWarning("Dati Mancanti", "Compila tutti i campi obbligatori.");
+            return false;
+        }
+        return true;
+    }
+
+    private boolean isNullOrEmpty(String text) {
+        return text == null || text.trim().isEmpty();
+    }
+
+    private void setProcessingState(boolean isProcessing) {
+        creaButton.setDisable(isProcessing);
+        creaButton.setText(isProcessing ? "Salvataggio..." : "CREA ISSUE");
+    }
+}
