@@ -24,12 +24,19 @@ public class IssueController {
         this.issueService = issueService;
     }
 
+    @GetMapping("/stats") // Recupero di tutte le stats della dashboard
+    public ResponseEntity<StatsDTO> getStats() {
+        StatsDTO stats = issueService.getStats();
+        return ResponseEntity.ok(stats);
+    }
+
     @PostMapping // Creazione di una nuova risorsa (issue), "POST"
     public ResponseEntity<IssueDTO> createIssue(@Valid @RequestBody IssueDTO issueDto, Authentication authentication) {
         String userEmail = authentication.getName();
         IssueDTO createdIssue = issueService.creaNuovaIssue(issueDto, userEmail);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdIssue);
     }
+
 
     @GetMapping("/{idIssue}") // Recupero di una risorsa (issue) esistente, "GET"
     public ResponseEntity<IssueDTO> getIssueById(@PathVariable Long idIssue){
@@ -79,12 +86,6 @@ public class IssueController {
     public ResponseEntity<IssueDTO> updateStato(@PathVariable Long idIssue){
         IssueDTO updatedIssue = issueService.modificaStatoIssue(idIssue);
         return ResponseEntity.ok(updatedIssue);
-    }
-
-    @GetMapping("/stats") // Recupero di tutte le stats della dashboard
-    public ResponseEntity<StatsDTO> getStats() {
-        StatsDTO stats = issueService.getStats();
-        return ResponseEntity.ok(stats);
     }
 
 }

@@ -22,7 +22,7 @@ public class DashboardService {
         String token = UtenteSession.getInstance().getToken();
 
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(AppConfig.API_BASE_URL + "/dashboard/stats"))
+                .uri(URI.create(AppConfig.API_BASE_URL + "/issues/stats"))
                 .header("Authorization", "Bearer " + token)
                 .header("Accept", "application/json")
                 .GET()
