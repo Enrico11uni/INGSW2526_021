@@ -41,4 +41,9 @@ public class Utente {
     public Ruolo getRuolo() { return ruolo; }
     public void setRuolo(Ruolo ruolo) { this.ruolo = ruolo; }
 
+    // Metodo helper
+    public boolean isAmministratore(){
+        return this.getRuolo()==Ruolo.AMMINISTRATORE;
+    }
+
 }

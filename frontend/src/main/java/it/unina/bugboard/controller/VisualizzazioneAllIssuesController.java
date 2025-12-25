@@ -1,4 +1,3 @@
-// frontend/src/main/java/it/unina/bugboard/controller/VisualizzazioneAllIssuesController.java
 package it.unina.bugboard.controller;
 
 import io.github.palexdev.materialfx.controls.MFXTableColumn;
@@ -8,43 +7,50 @@ import io.github.palexdev.materialfx.filter.StringFilter;
 import it.unina.bugboard.model.Issue;
 import it.unina.bugboard.service.IssueService;
 import it.unina.bugboard.util.AlertUtil;
+import it.unina.bugboard.util.AnimationUtil;
 import it.unina.bugboard.util.ContentRouter;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
-import java.util.function.Function;
 import java.util.logging.Logger;
+import it.unina.bugboard.util.UtenteSession;
 
 public class VisualizzazioneAllIssuesController {
-
-    private static enum Kind { TYPE, STATUS, PRIORITY }
 
     private static final Logger LOGGER = Logger.getLogger(VisualizzazioneAllIssuesController.class.getName());
     private final IssueService issueService = new IssueService();
 
     @FXML private MFXTableView<Issue> issuesTable;
+    private ContextMenu contextMenu;
 
-    private final ObservableList<Issue> rows = FXCollections.observableArrayList();
+    private final ObservableList<Issue> tableData = FXCollections.observableArrayList();
 
     @FXML
     public void initialize() {
-        buildColumns();
+        setupContextMenu();
+        setupColumns();
         setupFilters();
         setupRowDoubleClick();
-        setupColumnAutoWidth();
-        issuesTable.setItems(rows);
-        issuesTable.getStylesheets().add(getClass().getResource("/styles/AppStyles.css").toExternalForm());
-        loadIssues();
+        setupColumnResize();
+        issuesTable.setItems(tableData);
+        loadIssuesData();
+        Platform.runLater(() -> AnimationUtil.playEntranceAnimation((Pane) issuesTable.getParent().getParent()));
     }
 
-    private void loadIssues() {
+    private void loadIssuesData() {
         Task<List<Issue>> task = new Task<>() {
             @Override
             protected List<Issue> call() throws Exception {
@@ -52,135 +58,269 @@ public class VisualizzazioneAllIssuesController {
             }
         };
 
-        task.setOnSucceeded(e -> rows.setAll(task.getValue()));
+        task.setOnSucceeded(event -> {
+            List<Issue> result = task.getValue();
+            if (result != null) {
+                tableData.setAll(result);
 
-        task.setOnFailed(e -> {
-            LOGGER.severe(() -> "Errore caricamento issue: " + task.getException());
-            AlertUtil.handleException(task.getException());
+                issuesTable.setItems(null);
+                issuesTable.setItems(tableData);
+            } else {
+                LOGGER.warning("Nessuna issue trovata o lista nulla.");
+            }
+        });
+
+        task.setOnFailed(event -> {
+            LOGGER.severe("Errore nel caricamento delle issue: " + task.getException().getMessage());
+            AlertUtil.showError("Errore Server", "Impossibile scaricare le issue.");
         });
 
         new Thread(task).start();
     }
 
-    private void buildColumns() {
-        MFXTableColumn<Issue> titleColumn = new MFXTableColumn<>("Titolo", true);
-        titleColumn.setRowCellFactory(col -> new MFXTableRowCell<>(Issue::getTitolo));
+    private void setupColumns() {
+        // Colonne di Testo Semplice
+        MFXTableColumn<Issue> colTitolo = createTextColumn("Titolo", Issue::getTitolo, 300);
+        MFXTableColumn<Issue> colReporter = createTextColumn("Reporter", Issue::getReporterNome, 150);
 
-        MFXTableColumn<Issue> typeColumn = new MFXTableColumn<>("Tipologia", true);
-        typeColumn.setRowCellFactory(col -> new PillTableCell(Kind.TYPE));
+        // Colonne con "Pillole" (Logica complessa astratta via)
+        MFXTableColumn<Issue> colTipo = createPillColumn("Tipologia", Issue::getTipo, "type", 150);
+        MFXTableColumn<Issue> colStato = createPillColumn("Stato", Issue::getStato, "status", 120);
+        MFXTableColumn<Issue> colPriorita = createPillColumn("Priorità", Issue::getPriorita, "priority", 120);
+        MFXTableColumn<Issue> colAzioni = createActionColumn();
 
-        MFXTableColumn<Issue> statusColumn = new MFXTableColumn<>("Stato", true);
-        statusColumn.setRowCellFactory(col -> new PillTableCell(Kind.STATUS));
+        issuesTable.getTableColumns().setAll(List.of(colTitolo, colTipo, colStato, colPriorita, colReporter, colAzioni));
+    }
 
-        MFXTableColumn<Issue> priorityColumn = new MFXTableColumn<>("Priorità", true);
-        priorityColumn.setRowCellFactory(col -> new PillTableCell(Kind.PRIORITY));
+    // Metodi helper di creazione delle colonne, da passare a setupColumns()
 
-        MFXTableColumn<Issue> reporterColumn = new MFXTableColumn<>("Reporter", true);
-        reporterColumn.setRowCellFactory(col -> new MFXTableRowCell<>(Issue::getReporterNome));
+    // Colonne "Text"
+    private MFXTableColumn<Issue> createTextColumn(String header, java.util.function.Function<Issue, String> extractor, double width) {
+        // Creiamo la colonna rendendola ordinabile tramite l'extractor
+        MFXTableColumn<Issue> column = new MFXTableColumn<>(header, true, Comparator.comparing(extractor, Comparator.nullsLast(Comparator.naturalOrder())));
+        column.setRowCellFactory(issue -> new MFXTableRowCell<>(extractor));
+        column.setPrefWidth(width);
+        return column;
+    }
 
-        issuesTable.getTableColumns().setAll(titleColumn, typeColumn, statusColumn, priorityColumn, reporterColumn);
-        autoResizeColumns();
+    // Colonne "pillola" contenente le label di "Tipologia", "Stato", "Priorità"
+    private <T extends Enum<T>> MFXTableColumn<Issue> createPillColumn(String header, java.util.function.Function<Issue, T> extractor, String cssCategory, double width) {
+        // Comparator.nullsLast evita crash se il valore è null nel DB
+        MFXTableColumn<Issue> column = new MFXTableColumn<>(header, true, Comparator.comparing(extractor, Comparator.nullsLast(Comparator.naturalOrder()))
+        );
+
+        column.setPrefWidth(width);
+        column.setRowCellFactory(issue -> new MFXTableRowCell<>(i -> "") {
+            @Override
+            public void update(Issue item) {
+                if (item == null) { setGraphic(null); return; }
+                T value = extractor.apply(item);
+                if (value == null) { setGraphic(null); return; } // Gestisce il null grafico
+                setGraphic(createPillLabel(value.name(), cssCategory));
+            }
+        });
+
+        return column;
+    }
+
+    // Colonne "Azioni" con i tre puntini
+    private MFXTableColumn<Issue> createActionColumn() {
+        MFXTableColumn<Issue> column = new MFXTableColumn<>("", false); // Intestazione vuota
+        column.setPrefWidth(50);
+        column.setMinWidth(50);
+        column.setMaxWidth(50);
+
+        column.setRowCellFactory(issue -> new MFXTableRowCell<>(i -> "") {
+            @Override
+            public void update(Issue item) {
+                if (item == null) { setGraphic(null); return; }
+
+                // Label che funge da bottone icona
+                Label actionIcon = new Label(":");
+                actionIcon.setStyle("-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold; -fx-cursor: hand;");
+
+                HBox container = new HBox(actionIcon);
+                container.setAlignment(Pos.CENTER);
+
+                // Evento click sull'icona (Tasto Sinistro)
+                container.setOnMouseClicked(event -> {
+                    if (event.getButton() == MouseButton.PRIMARY) {
+                        issuesTable.getSelectionModel().selectItem(item);
+                        // Mostra il menu sotto l'icona
+                        showContextMenu(actionIcon, event.getScreenX(), event.getScreenY());
+                    }
+                });
+
+                setGraphic(container);
+            }
+        });
+        return column;
+    }
+
+    private HBox createPillLabel(String text, String category) {
+        Label label = new Label(text.toUpperCase());
+        label.getStyleClass().add("pill-label");
+
+        // Determina la classe CSS specifica
+        String cssClass = getCssClassFor(text, category);
+        label.getStyleClass().add(cssClass);
+
+        HBox container = new HBox(label);
+        container.setAlignment(Pos.CENTER_LEFT);
+        return container;
+    }
+
+    private String getCssClassFor(String value, String category) {
+        String normalized = value.toLowerCase(Locale.ROOT);
+
+        return switch (category) {
+            case "type" -> switch (normalized) {
+                case "feature" -> "pill-feature";
+                case "documentation" -> "pill-documentation";
+                case "question" -> "pill-question";
+                default -> "pill-bug";
+            };
+            case "status" -> switch (normalized) {
+                case "in_progress", "wip" -> "pill-progress";
+                case "done", "closed", "completato" -> "pill-done";
+                default -> "pill-todo";
+            };
+            case "priority" -> switch (normalized) {
+                case "high", "alta" -> "pill-priority-high";
+                case "low", "bassa" -> "pill-priority-low";
+                default -> "pill-priority-medium";
+            };
+            default -> "pill-todo";
+        };
     }
 
     private void setupFilters() {
-        issuesTable.getFilters().add(new StringFilter<>("Titolo", Issue::getTitolo));
-        issuesTable.getFilters().add(new StringFilter<>("Tipologia", i -> safeLower(i.getTipo())));
-        issuesTable.getFilters().add(new StringFilter<>("Stato", i -> safeLower(i.getStato())));
-        issuesTable.getFilters().add(new StringFilter<>("Priorità", i -> safeLower(i.getPriorita())));
-        issuesTable.getFilters().add(new StringFilter<>("Reporter", Issue::getReporterNome));
+        issuesTable.getFilters().addAll(List.of(
+                new StringFilter<>("Tipologia", issue ->
+                        issue.getTipo() != null ? issue.getTipo().name() : ""),
+                new StringFilter<>("Stato", issue ->
+                        issue.getStato() != null ? issue.getStato().name() : ""),
+                new StringFilter<>("Priorità", issue ->
+                        issue.getPriorita() != null ? issue.getPriorita().name() : "")
+        ));
     }
 
-    private String safeLower(Enum<?> val) {
-        return val == null ? "" : val.name().toLowerCase(Locale.ROOT);
-    }
+    // Metodo per impostare la dimensione delle colonne in %
+    private void setupColumnResize() {
+        issuesTable.widthProperty().addListener((obs, oldVal, newVal) -> {
+            double tableWidth = newVal.doubleValue();
+            double usableWidth = tableWidth - 20;
 
-    private void setupRowDoubleClick() {
-        issuesTable.addEventHandler(javafx.scene.input.MouseEvent.MOUSE_CLICKED, event -> {
-            if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
-                var selectionModel = issuesTable.getSelectionModel();
-                Issue issue = selectionModel.getSelectedValues().isEmpty()
-                        ? null
-                        : selectionModel.getSelectedValues().get(0);
-                if (issue != null) {
-                    ContentRouter.loadView("/view/IssueDetailView.fxml");
+            if (usableWidth > 0 && !issuesTable.getTableColumns().isEmpty()) {
+                var columns = issuesTable.getTableColumns();
+
+                double actionsColumnWidth = 42.0;
+
+                // Controllo di sicurezza: verifichiamo che esista la 6a colonna
+                if (columns.size() > 5) {
+                    MFXTableColumn<Issue> colAzioni = columns.get(5);
+                    colAzioni.setPrefWidth(actionsColumnWidth);
+                    colAzioni.setMinWidth(actionsColumnWidth);
+                    colAzioni.setMaxWidth(actionsColumnWidth);
+                } else {
+                    actionsColumnWidth = 0;
                 }
+
+                // Spazio rimasto per il contenuto
+                double contentWidth = usableWidth - actionsColumnWidth;
+
+                // Titolo (più largo): 34%
+                columns.get(0).setPrefWidth(contentWidth * 0.34);
+
+                // Tipo: 13%
+                columns.get(1).setPrefWidth(contentWidth * 0.13);
+
+                // Stato: 22%
+                columns.get(2).setPrefWidth(contentWidth * 0.22);
+
+                // Priorità: 11%
+                columns.get(3).setPrefWidth(contentWidth * 0.11);
+
+                // Reporter: 20%
+                columns.get(4).setPrefWidth(contentWidth * 0.20);
             }
         });
     }
 
-    private void setupColumnAutoWidth() {
-        issuesTable.widthProperty().addListener((obs, oldV, newV) -> autoResizeColumns());
+    private void setupRowDoubleClick() {
+        issuesTable.setOnMouseClicked(event -> {
+            if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
+                issuesTable.getSelectionModel().getSelectedValues().stream()
+                        .findFirst()
+                        .ifPresent(selectedIssue ->
+                                ContentRouter.loadView("/view/IssueDetailView.fxml",selectedIssue)
+                        );
+            }
+        });
     }
 
-    private void autoResizeColumns() {
-        var cols = issuesTable.getTableColumns();
-        if (cols == null || cols.isEmpty()) return;
-        double padding = 20;
-        double available = Math.max(0, issuesTable.getWidth() - padding);
-        double perCol = available / cols.size();
-        cols.forEach(c -> c.setPrefWidth(perCol));
+    private void setupContextMenu() {
+        contextMenu = new ContextMenu();
+        // Permettiamo anche il tasto destro generico sulla riga (opzionale ma comodo)
+        issuesTable.setOnContextMenuRequested(event ->
+                showContextMenu(issuesTable, event.getScreenX(), event.getScreenY())
+        );
     }
 
-    private static class PillTableCell extends MFXTableRowCell<Issue, String> {
-        private final Kind kind;
+    private void showContextMenu(javafx.scene.Node anchor, double screenX, double screenY) {
+        Issue selected = issuesTable.getSelectionModel().getSelectedValues().stream().findFirst().orElse(null);
+        if (selected == null) return;
 
-        PillTableCell(Kind kind) {
-            super(extractorFor(kind));
-            this.kind = kind;
+        contextMenu.getItems().clear();
+
+        // --- VOCE 1: AVANZA STATO ---
+        if (selected.getStato() != null && !selected.getStato().name().equals("DONE")) {
+            MenuItem itemAvanza = new MenuItem("Avanza Stato");
+            itemAvanza.setOnAction(e -> handleAvanzamento(selected));
+            contextMenu.getItems().add(itemAvanza);
         }
 
-        private static Function<Issue, String> extractorFor(Kind kind) {
-            return issue -> {
-                if (issue == null) return "";
-                Enum<?> val = switch (kind) {
-                    case TYPE -> issue.getTipo();
-                    case STATUS -> issue.getStato();
-                    case PRIORITY -> issue.getPriorita();
-                };
-                return val != null ? val.name().toLowerCase(Locale.ROOT) : "";
-            };
+        // --- VOCE 2: ELIMINA ---
+        if (UtenteSession.getInstance().isAdmin()) {
+            MenuItem itemElimina = new MenuItem("Elimina Issue");
+            itemElimina.setStyle("-fx-text-fill: #ff4444;"); // Rosso
+            itemElimina.setOnAction(e -> handleEliminazione(selected));
+            contextMenu.getItems().add(itemElimina);
         }
 
-        @Override
-        public void update(Issue item) {
-            super.update(item);
-            if (item == null) {
-                setGraphic(null);
-                return;
-            }
-            String value = extractorFor(kind).apply(item);
-            if (value.isEmpty()) {
-                setGraphic(null);
-                return;
-            }
-            Label pill = new Label(value);
-            pill.getStyleClass().addAll("pill-label", mapStyle(value));
-            setGraphic(new HBox(pill));
-        }
+        contextMenu.show(anchor, screenX, screenY);
 
-        private String mapStyle(String value) {
-            String normalized = value.toLowerCase(Locale.ROOT);
-            if (kind == Kind.TYPE) {
-                return switch (normalized) {
-                    case "bug" -> "pill-bug";
-                    case "documentation" -> "pill-documentation";
-                    case "question" -> "pill-question";
-                    case "feature" -> "pill-feature";
-                    default -> "pill-question";
-                };
-            } else if (kind == Kind.STATUS) {
-                return switch (normalized) {
-                    case "todo", "open", "in_progress" -> "pill-todo";
-                    case "done", "closed" -> "pill-done";
-                    default -> "pill-todo";
-                };
-            } else { // PRIORITY
-                return switch (normalized) {
-                    case "high" -> "pill-priority-high";
-                    case "medium" -> "pill-priority-medium";
-                    case "low" -> "pill-priority-low";
-                    default -> "pill-priority-medium";
-                };
+    }
+
+    private void handleAvanzamento(Issue issue) {
+        try{
+            issueService.avanzaStato(issue);
+            loadIssuesData();
+            AlertUtil.showInfo("Successo","Stato issue aggiornato correttamente");
+        }catch(InterruptedException ex){
+            Thread.currentThread().interrupt();
+            AlertUtil.showError("Errore", "Operazione interrotta.");
+        } catch(Exception e){
+            AlertUtil.handleException(e);
+        }
+    }
+
+    private void handleEliminazione(Issue issue) {
+        boolean confirm = AlertUtil.showConfirmation("Elimina", "Sei sicuro?");
+
+        if (confirm) {
+            try{
+                issueService.deleteIssue(issue);
+                tableData.remove(issue);
+                issuesTable.setItems(null);
+                issuesTable.setItems(tableData);
+
+                AlertUtil.showInfo("Eliminata", "Issue rimossa con successo.");
+            }catch(InterruptedException ex){
+                Thread.currentThread().interrupt();
+                AlertUtil.showError("Errore", "Operazione interrotta.");
+            }catch(Exception e){
+                AlertUtil.handleException(e);
             }
         }
     }

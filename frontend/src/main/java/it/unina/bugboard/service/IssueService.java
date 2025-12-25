@@ -28,10 +28,10 @@ public class IssueService {
             .registerModule(new JavaTimeModule())
             .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
-    private final static String BASE_URI = AppConfig.API_BASE_URL + "/issues";
+    private static final String BASE_URI = AppConfig.API_BASE_URL + "/issues";
 
+    // inserimentoIssue
     public Issue createIssue(Issue issue) throws IOException, InterruptedException, BugBoardException {
-
         String jsonBody = mapper.writeValueAsString(issue);
 
         HttpRequest request = getAuthRequest(BASE_URI)
@@ -40,12 +40,11 @@ public class IssueService {
                 .build();
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-
         ApiErrorHandler.handleResponse(response);
-
         return mapper.readValue(response.body(), Issue.class);
     }
 
+    // visualizzazioneAllIssues
     public List<Issue> getAllIssues() throws IOException, InterruptedException, BugBoardException {
         HttpRequest request = getAuthRequest(BASE_URI)
                 .GET()
@@ -53,8 +52,32 @@ public class IssueService {
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
         ApiErrorHandler.handleResponse(response);
-
         return mapper.readValue(response.body(), new TypeReference<List<Issue>>() {});
+    }
+
+    // deleteIssue
+    public void deleteIssue(Issue issue) throws IOException, InterruptedException, BugBoardException {
+        HttpRequest request = getAuthRequest(BASE_URI + "/" + issue.getIdIssue())
+                .DELETE()
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        ApiErrorHandler.handleResponse(response);
+    }
+
+    // avanzaStato
+    public void avanzaStato(Issue issue) throws IOException, InterruptedException, BugBoardException {
+        HttpRequest request = getAuthRequest(BASE_URI + "/" + issue.getIdIssue() + "/stato")
+                .PUT(HttpRequest.BodyPublishers.noBody())
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        ApiErrorHandler.handleResponse(response);
+
+        Issue issueAggiornata = mapper.readValue(response.body(), Issue.class);
+        if (issueAggiornata != null) {
+            issue.setStato(issueAggiornata.getStato());
+        }
     }
 
     // Metodi private helper

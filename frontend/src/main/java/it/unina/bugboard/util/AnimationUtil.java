@@ -9,6 +9,8 @@ import javafx.util.Duration;
 
 public class AnimationUtil {
 
+    private AnimationUtil(){}
+
     public static void playEntranceAnimation(Pane container) {
         if (container != null && !container.getChildren().isEmpty()) {
             Node content = container.getChildren().get(0);

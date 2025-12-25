@@ -36,7 +36,14 @@ public class UtenteSession {
 
     public String getNameUtente(){ return utente.getNome(); }
 
+    public Long getIdUtente(){ return utente.getId();}
+
     public String getToken() {
         return token;
+    }
+
+    // Metodi helper
+    public boolean isAdmin(){
+        return utente != null && utente.isAmministratore();
     }
 }
