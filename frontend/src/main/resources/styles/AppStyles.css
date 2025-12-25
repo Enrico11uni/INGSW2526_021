@@ -342,6 +342,7 @@
     -fx-font-size: 12px;
     -fx-font-style: italic;
 }
+
 /* =================================================================
    9. CONTENT AREA & TABLE CARD
 ================================================================= */
@@ -420,10 +421,6 @@
     -fx-font-size: 13px;
 }
 
-.issues-table .mfx-table-row .text {
-    -fx-fill: white;
-}
-
 .issues-table .corner {
     -fx-background-color: transparent;
 }
@@ -445,14 +442,23 @@
     -fx-font-size: 13px;
 }
 
-.issues-table .cell {
-    -fx-text-fill: white;
+/* Usiamo .mfx-table-row-cell per targettare correttamente le celle di MFX */
+.issues-table .mfx-table-row-cell {
     -fx-alignment: CENTER_LEFT;
-    -fx-padding: 8 10 8 10;
-    -fx-font-family: 'Poppins';
+    -fx-padding: 0 10 0 10;
+    -fx-text-fill: white; /* Testo Bianco */
 }
 
-.issues-table .cell:focused {
+.issues-table .mfx-table-row-cell .label {
+    -fx-text-fill: white; /* Testo Bianco anche per le label interne */
+}
+
+/* Fallback per oggetti Text diretti */
+.issues-table .mfx-table-row-cell .text {
+    -fx-fill: white;
+}
+
+.issues-table .mfx-table-row-cell:focused {
     -fx-background-color: rgba(79, 195, 247, 0.2);
 }
 
@@ -466,6 +472,7 @@
 
 /* Reuse palette from dashboard for status/type pills */
 .pill-todo { -fx-background-color: linear-gradient(to bottom right, #1E88E5, #42A5F5); }
+.pill-progress { -fx-background-color: linear-gradient(to bottom right, #7B1FA2, #E1BEE7); }
 .pill-done { -fx-background-color: linear-gradient(to bottom right, #039BE5, #29B6F6); }
 .pill-bug { -fx-background-color: linear-gradient(to bottom right, #3949AB, #5C6BC0); }
 .pill-documentation { -fx-background-color: linear-gradient(to bottom right, #00838F, #00ACC1); }
@@ -474,48 +481,3 @@
 .pill-priority-high { -fx-background-color: #e53935; }
 .pill-priority-medium { -fx-background-color: #fb8c00; }
 .pill-priority-low { -fx-background-color: #43a047; }
-
-/* =================================================================
-   11. MFX FILTER DIALOG (FORZA BRUTA)
-================================================================= */
-
-/* 1. Sfondo del pannello */
-.mfx-filter-pane {
-    -fx-background-color: #2b2f33 !important;
-    -fx-background-radius: 10px !important;
-    -fx-border-color: rgba(255, 255, 255, 0.2) !important;
-    -fx-border-width: 1px !important;
-    -fx-padding: 15px !important;
-}
-
-/* 2. Etichette (Scritte "Filters", "Active Filters") */
-.mfx-filter-pane .label {
-    -fx-text-fill: white !important;
-    -fx-font-family: 'Poppins' !important;
-}
-
-/* 3. Campi di input e menu a tendina */
-.mfx-filter-pane .mfx-combo-box,
-.mfx-filter-pane .mfx-text-field {
-    -fx-background-color: rgba(0, 0, 0, 0.3) !important;
-    -fx-text-fill: white !important;
-    -fx-border-color: rgba(255,255,255,0.1) !important;
-}
-
-/* 3.1 Testo DENTRO i campi */
-.mfx-filter-pane .mfx-combo-box .text-field,
-.mfx-filter-pane .mfx-text-field .text-field {
-    -fx-text-fill: white !important;
-}
-
-/* 4. Icone (Reset e Spunta) */
-.mfx-filter-pane .mfx-font-icon {
-    -fx-fill: white !important;
-    -fx-icon-color: white !important; /* Alcune versioni usano questo */
-}
-
-/* 5. Bottone viola "Add Filter" -> Lo facciamo Azzurro */
-.mfx-filter-pane .mfx-button {
-    -fx-background-color: #4fc3f7 !important;
-    -fx-text-fill: black !important;
-}

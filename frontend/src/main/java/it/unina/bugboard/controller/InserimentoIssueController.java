@@ -118,7 +118,7 @@ public class InserimentoIssueController {
 
     private void onCreationSuccess() {
         AlertUtil.showInfo("Successo", "Issue creata correttamente!");
-        ContentRouter.loadView("/view/DashboardView.fxml");
+        ContentRouter.loadView("/view/VisualizzazioneAllIssuesView.fxml");
     }
 
     private void onCreationFailure(Throwable ex) {

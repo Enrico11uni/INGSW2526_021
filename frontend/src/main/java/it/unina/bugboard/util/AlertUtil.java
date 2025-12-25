@@ -3,8 +3,10 @@ package it.unina.bugboard.util;
 import it.unina.bugboard.exception.BugBoardException;
 import javafx.application.Platform;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 
 import java.net.ConnectException;
+import java.util.Optional;
 
 public class AlertUtil {
 
@@ -30,6 +32,16 @@ public class AlertUtil {
         alert.showAndWait();
     }
 
+    public static boolean showConfirmation(String title, String content) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(content);
+
+        Optional<ButtonType> result = alert.showAndWait();
+        return result.isPresent() && result.get() == ButtonType.OK;
+    }
+
     public static void handleException(Throwable ex) {
         Platform.runLater(() -> {
             if (ex instanceof BugBoardException) {
@@ -39,7 +51,6 @@ public class AlertUtil {
                 showError("Errore di Connessione", "Impossibile contattare il server. Verifica la tua connessione.");
             }
             else {
-                ex.printStackTrace();
                 showError("Errore Imprevisto", "Si è verificato un errore tecnico: " + ex.getMessage());
             }
         });

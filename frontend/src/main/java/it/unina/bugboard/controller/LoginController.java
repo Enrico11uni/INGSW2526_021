@@ -89,7 +89,6 @@ public class LoginController {
             SceneManager.switchScene(currentStage, MAIN_LAYOUT_FXML, HOME_TITLE, true);
         } catch (IOException e) {
             AlertUtil.showError("Errore Applicazione", "Impossibile caricare la Dashboard.");
-            e.printStackTrace(); // Utile per debug console
         }
     }
 
