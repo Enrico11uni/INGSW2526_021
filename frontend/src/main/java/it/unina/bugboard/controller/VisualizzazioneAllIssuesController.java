@@ -1,3 +1,4 @@
+
 // frontend/src/main/java/it/unina/bugboard/controller/VisualizzazioneAllIssuesController.java
 package it.unina.bugboard.controller;
 
