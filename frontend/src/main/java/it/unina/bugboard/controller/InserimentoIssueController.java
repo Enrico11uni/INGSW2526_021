@@ -38,7 +38,11 @@ public class InserimentoIssueController {
     @FXML private MFXComboBox<Priorita> prioritaCombo;
     @FXML private MFXButton uploadButton;
     @FXML private Label nomeFileLabel;
+
+    // --- NUOVI CAMPI PER GESTIONE IMMAGINE ---
+    @FXML private StackPane imagePreviewContainer; // Contenitore che ha Img + Bottone X
     @FXML private ImageView anteprimaImmagine;
+    @FXML private MFXButton removeImageButton;     // Il bottone "X"
     @FXML private MFXButton creaButton;
 
     private byte[] immagineBytes = null;
@@ -47,10 +51,14 @@ public class InserimentoIssueController {
     public void initialize() {
         loadComboData();
         setupListeners();
+        setupEnterKeyNavigation();
+
+        // Inizialmente nascondiamo il contenitore dell'immagine
+        imagePreviewContainer.setVisible(false);
+
         Platform.runLater(() -> AnimationUtil.playEntranceAnimation(rootPane));
     }
 
-    // Metodi helper private
     private void loadComboData() {
         tipologiaCombo.setItems(FXCollections.observableArrayList(Tipologia.values()));
         prioritaCombo.setItems(FXCollections.observableArrayList(Priorita.values()));
@@ -59,6 +67,8 @@ public class InserimentoIssueController {
     private void setupListeners() {
         uploadButton.setOnAction(e -> handleImageUpload());
         creaButton.setOnAction(e -> handleIssueCreation());
+        // Listener per rimuovere l'immagine
+        removeImageButton.setOnAction(e -> handleRemoveImage());
     }
 
     private void handleImageUpload() {
@@ -76,17 +86,54 @@ public class InserimentoIssueController {
         try {
             this.immagineBytes = Files.readAllBytes(file.toPath());
             nomeFileLabel.setText(file.getName());
+
+            // Impostiamo l'immagine
             anteprimaImmagine.setImage(new Image(new ByteArrayInputStream(this.immagineBytes)));
-            anteprimaImmagine.setVisible(true);
+
+            // Rendiamo visibile il contenitore (Img + X)
+            imagePreviewContainer.setVisible(true);
+
         } catch (IOException ex) {
             AlertUtil.showError("Errore File", "Impossibile leggere il file selezionato.");
             ex.printStackTrace();
         }
     }
 
+    // --- NUOVO METODO PER RIMUOVERE L'IMMAGINE ---
+    private void handleRemoveImage() {
+        this.immagineBytes = null;          // Cancella i dati
+        anteprimaImmagine.setImage(null);   // Pulisce la view
+        nomeFileLabel.setText("");          // Pulisce il nome file
+        imagePreviewContainer.setVisible(false); // Nasconde tutto il blocco
+    }
+
+    // ... (Il resto dei metodi: handleIssueCreation, buildIssueFromForm, startIssueCreationTask, etc. rimangono uguali) ...
+
+    // Riporto setupEnterKeyNavigation per completezza
+    private void setupEnterKeyNavigation() {
+        titoloField.setOnKeyPressed(event -> {
+            if (event.getCode() == javafx.scene.input.KeyCode.ENTER) descrizioneArea.requestFocus();
+        });
+
+        tipologiaCombo.setOnKeyPressed(event -> {
+            if (event.getCode() == javafx.scene.input.KeyCode.ENTER) {
+                prioritaCombo.requestFocus();
+                prioritaCombo.show();
+            }
+        });
+
+        prioritaCombo.setOnKeyPressed(event -> {
+            if (event.getCode() == javafx.scene.input.KeyCode.ENTER) creaButton.requestFocus();
+        });
+
+        creaButton.setOnKeyPressed(event -> {
+            if (event.getCode() == javafx.scene.input.KeyCode.ENTER) creaButton.fire();
+        });
+    }
+
+    // ... Metodi helper per creazione issue ...
     private void handleIssueCreation() {
         if (!isInputValid()) return;
-
         setProcessingState(true);
         Issue issue = buildIssueFromForm();
         startIssueCreationTask(issue);
@@ -102,17 +149,13 @@ public class InserimentoIssueController {
         return issue;
     }
 
+    // ... (restanti metodi helper uguali a prima) ...
     private void startIssueCreationTask(Issue issue) {
         Task<Issue> task = new Task<>() {
-            @Override
-            protected Issue call() throws Exception {
-                return issueService.createIssue(issue);
-            }
+            @Override protected Issue call() throws Exception { return issueService.createIssue(issue); }
         };
-
         task.setOnSucceeded(e -> onCreationSuccess());
         task.setOnFailed(e -> onCreationFailure(task.getException()));
-
         new Thread(task).start();
     }
 
@@ -127,20 +170,15 @@ public class InserimentoIssueController {
     }
 
     private boolean isInputValid() {
-        if (isNullOrEmpty(titoloField.getText()) ||
-                isNullOrEmpty(descrizioneArea.getText()) ||
-                tipologiaCombo.getValue() == null ||
-                prioritaCombo.getValue() == null) {
-
+        if (isNullOrEmpty(titoloField.getText()) || isNullOrEmpty(descrizioneArea.getText()) ||
+                tipologiaCombo.getValue() == null || prioritaCombo.getValue() == null) {
             AlertUtil.showWarning("Dati Mancanti", "Compila tutti i campi obbligatori.");
             return false;
         }
         return true;
     }
 
-    private boolean isNullOrEmpty(String text) {
-        return text == null || text.trim().isEmpty();
-    }
+    private boolean isNullOrEmpty(String text) { return text == null || text.trim().isEmpty(); }
 
     private void setProcessingState(boolean isProcessing) {
         creaButton.setDisable(isProcessing);

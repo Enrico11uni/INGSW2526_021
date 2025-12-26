@@ -54,6 +54,7 @@ public class VisualizzazioneAllIssuesController {
         Task<List<Issue>> task = new Task<>() {
             @Override
             protected List<Issue> call() throws Exception {
+                // Il service chiamerà ApiErrorHandler se qualcosa va storto
                 return issueService.getAllIssues();
             }
         };
@@ -62,7 +63,7 @@ public class VisualizzazioneAllIssuesController {
             List<Issue> result = task.getValue();
             if (result != null) {
                 tableData.setAll(result);
-
+                // Refresh grafico
                 issuesTable.setItems(null);
                 issuesTable.setItems(tableData);
             } else {
@@ -71,8 +72,10 @@ public class VisualizzazioneAllIssuesController {
         });
 
         task.setOnFailed(event -> {
-            LOGGER.severe("Errore nel caricamento delle issue: " + task.getException().getMessage());
-            AlertUtil.showError("Errore Server", "Impossibile scaricare le issue.");
+            Throwable ex = task.getException();
+            LOGGER.severe("Errore nel caricamento delle issue: " + ex);
+
+            AlertUtil.handleException(ex);
         });
 
         new Thread(task).start();

@@ -57,10 +57,18 @@
                              HBox.hgrow="ALWAYS" />
             </HBox>
 
-            <HBox alignment="CENTER_LEFT" spacing="15.0">
+            <HBox spacing="15.0" alignment="CENTER_LEFT">
                 <MFXButton fx:id="uploadButton" buttonType="RAISED" prefHeight="45.0" prefWidth="160.0" styleClass="button-field-style" text="Carica Immagine" />
-                <Label fx:id="nomeFileLabel" styleClass="file-name-label" text="Nessun file" />
-                <ImageView fx:id="anteprimaImmagine" fitHeight="45.0" fitWidth="45.0" preserveRatio="true" visible="false" />
+                <Label fx:id="nomeFileLabel" styleClass="file-name-label" text="Nessun file" wrapText="true" maxWidth="150" />
+
+                <StackPane fx:id="imagePreviewContainer" visible="false" managed="${imagePreviewContainer.visible}" alignment="TOP_RIGHT">
+                    <ImageView fx:id="anteprimaImmagine" fitHeight="45.0" fitWidth="45.0" preserveRatio="true" />
+
+                    <MFXButton fx:id="removeImageButton" text="X" styleClass="remove-image-button">
+                        <StackPane.margin>
+                            <Insets top="-5" right="-5"/> </StackPane.margin>
+                    </MFXButton>
+                </StackPane>
             </HBox>
 
         </VBox>

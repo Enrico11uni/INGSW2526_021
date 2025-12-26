@@ -44,6 +44,16 @@ public class IssueService {
         return mapper.readValue(response.body(), Issue.class);
     }
 
+    public List<Issue> getOwnIssues() throws IOException, InterruptedException, BugBoardException {
+        HttpRequest request = getAuthRequest(BASE_URI + "/own-issues")
+                .GET()
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        ApiErrorHandler.handleResponse(response);
+        return mapper.readValue(response.body(), new TypeReference<List<Issue>>() {});
+    }
+
     // visualizzazioneAllIssues
     public List<Issue> getAllIssues() throws IOException, InterruptedException, BugBoardException {
         HttpRequest request = getAuthRequest(BASE_URI)

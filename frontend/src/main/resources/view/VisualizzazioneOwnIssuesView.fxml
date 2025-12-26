@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXTableView?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="it.unina.bugboard.controller.VisualizzazioneOwnIssuesController"
+            prefHeight="400.0" prefWidth="600.0">
+
+    <StackPane styleClass="content-wrapper"
+               AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+               AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+        <VBox spacing="18.0" alignment="TOP_CENTER">
+            <children>
+                <Label text="Le mie issue" styleClass="section-title" />
+
+                <StackPane styleClass="table-card" maxWidth="1000" StackPane.alignment="CENTER">
+                    <VBox spacing="10" alignment="TOP_CENTER">
+                        <children>
+                            <Label text="Segnalazioni aperte da te" styleClass="section-subtitle" />
+
+                            <MFXTableView fx:id="issuesTable" prefHeight="520" prefWidth="900"
+                                          styleClass="issues-table" />
+
+                            <Label text="Doppio click su una riga per aprire i dettagli e la chat" styleClass="table-hint" />
+                        </children>
+                    </VBox>
+                </StackPane>
+            </children>
+        </VBox>
+    </StackPane>
+</AnchorPane>

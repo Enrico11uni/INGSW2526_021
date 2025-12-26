@@ -481,3 +481,32 @@
 .pill-priority-high { -fx-background-color: #e53935; }
 .pill-priority-medium { -fx-background-color: #fb8c00; }
 .pill-priority-low { -fx-background-color: #43a047; }
+
+/* =================================================================
+   10. BOTTONE RIMOZIONE IMMAGINE
+================================================================= */
+.remove-image-button {
+    -fx-background-color: rgba(255, 82, 82, 0.9); /* Rosso semi-trasparente */
+    -fx-text-fill: white;
+    -fx-font-family: 'Poppins Bold';
+    -fx-font-size: 10px; /* Testo piccolo */
+
+    /* Forma circolare */
+    -fx-background-radius: 50%;
+    -fx-min-width: 18px;
+    -fx-min-height: 18px;
+    -fx-max-width: 18px;
+    -fx-max-height: 18px;
+
+    -fx-padding: 0; /* Rimuove padding per centrare la X */
+    -fx-cursor: hand;
+    -fx-alignment: CENTER;
+
+    /* Ombra leggera */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 2, 0, 0, 1);
+}
+
+.remove-image-button:hover {
+    -fx-background-color: #ff1744; /* Rosso più acceso all'hover */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 4, 0, 0, 1);
+}
