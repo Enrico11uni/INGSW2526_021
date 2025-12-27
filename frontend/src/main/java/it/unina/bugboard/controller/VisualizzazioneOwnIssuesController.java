@@ -8,26 +8,30 @@ import it.unina.bugboard.model.Issue;
 import it.unina.bugboard.service.IssueService;
 import it.unina.bugboard.util.AlertUtil;
 import it.unina.bugboard.util.AnimationUtil;
-import it.unina.bugboard.util.ContentRouter;
 import it.unina.bugboard.util.UtenteSession;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.logging.Logger;
-import java.util.stream.Collectors;
 
 public class VisualizzazioneOwnIssuesController {
 
@@ -50,7 +54,7 @@ public class VisualizzazioneOwnIssuesController {
         issuesTable.setItems(tableData);
         loadIssuesData();
 
-        // Animazione di ingresso fluida
+        // Animazione di ingresso
         Platform.runLater(() -> {
             if (issuesTable.getParent() != null && issuesTable.getParent().getParent() instanceof Pane) {
                 AnimationUtil.playEntranceAnimation((Pane) issuesTable.getParent().getParent());
@@ -91,20 +95,65 @@ public class VisualizzazioneOwnIssuesController {
         new Thread(task).start();
     }
 
+    private void setupRowDoubleClick() {
+        issuesTable.addEventFilter(javafx.scene.input.MouseEvent.MOUSE_CLICKED, event -> {
+            if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
+                Issue selected = issuesTable.getSelectionModel().getSelectedValues().stream().findFirst().orElse(null);
+
+                if (selected != null) {
+                    openDetailPopup(selected); // <--- Chiamiamo il metodo popup
+                    event.consume();
+                }
+            }
+        });
+    }
+
+    // Metodo privato per creare e aprire la finestra
+    private void openDetailPopup(Issue issue) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/IssueDetailView.fxml"));
+            javafx.scene.Parent root = loader.load();
+
+            // Passiamo i dati al controller
+            IssueDetailController controller = loader.getController();
+            controller.setModel(issue);
+
+            // Creiamo la nuova finestra (Stage)
+            Stage stage = new Stage();
+            stage.setTitle("Dettaglio Issue #" + issue.getIdIssue());
+
+            // Impostiamo Modality.APPLICATION_MODAL così non puoi cliccare sotto finché non chiudi questa
+            stage.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+
+            javafx.scene.Scene scene = new javafx.scene.Scene(root);
+
+            // Aggiungiamo il CSS per mantenere lo stile
+            scene.getStylesheets().add(getClass().getResource("/styles/AppStyles.css").toExternalForm());
+
+            stage.setScene(scene);
+
+            // Dimensioni comode per il popup
+            stage.setWidth(1100);
+            stage.setHeight(750);
+
+            stage.showAndWait(); // Mostra e aspetta
+
+        } catch (Exception e) {
+            AlertUtil.showError("Errore apertura dettaglio", e.getMessage());
+        }
+    }
+
+    // --- METODI STANDARD PER TABELLA ---
+
     private void setupColumns() {
         MFXTableColumn<Issue> colTitolo = createTextColumn("Titolo", Issue::getTitolo, 300);
-        // Anche se sono le "mie" issue, mostrare il reporter mantiene la coerenza visiva
         MFXTableColumn<Issue> colReporter = createTextColumn("Reporter", Issue::getReporterNome, 150);
-
         MFXTableColumn<Issue> colTipo = createPillColumn("Tipologia", Issue::getTipo, "type", 150);
         MFXTableColumn<Issue> colStato = createPillColumn("Stato", Issue::getStato, "status", 120);
         MFXTableColumn<Issue> colPriorita = createPillColumn("Priorità", Issue::getPriorita, "priority", 120);
         MFXTableColumn<Issue> colAzioni = createActionColumn();
-
         issuesTable.getTableColumns().setAll(List.of(colTitolo, colTipo, colStato, colPriorita, colReporter, colAzioni));
     }
-
-    // --- HELPER METODI PER COLONNE (Style Glassmorphism & Pills) ---
 
     private MFXTableColumn<Issue> createTextColumn(String header, java.util.function.Function<Issue, String> extractor, double width) {
         MFXTableColumn<Issue> column = new MFXTableColumn<>(header, true, Comparator.comparing(extractor, Comparator.nullsLast(Comparator.naturalOrder())));
@@ -133,17 +182,14 @@ public class VisualizzazioneOwnIssuesController {
         column.setPrefWidth(50);
         column.setMinWidth(50);
         column.setMaxWidth(50);
-
         column.setRowCellFactory(issue -> new MFXTableRowCell<>(i -> "") {
             @Override
             public void update(Issue item) {
                 if (item == null) { setGraphic(null); return; }
-
                 Label actionIcon = new Label(":");
                 actionIcon.setStyle("-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold; -fx-cursor: hand;");
                 HBox container = new HBox(actionIcon);
                 container.setAlignment(Pos.CENTER);
-
                 container.setOnMouseClicked(event -> {
                     if (event.getButton() == MouseButton.PRIMARY) {
                         issuesTable.getSelectionModel().selectItem(item);
@@ -204,60 +250,38 @@ public class VisualizzazioneOwnIssuesController {
                 var columns = issuesTable.getTableColumns();
                 double actionsColumnWidth = 50.0;
                 double contentWidth = usableWidth - actionsColumnWidth;
-
                 if (columns.size() > 5) {
                     columns.get(5).setPrefWidth(actionsColumnWidth);
                     columns.get(5).setMinWidth(actionsColumnWidth);
                     columns.get(5).setMaxWidth(actionsColumnWidth);
                 }
-
-                columns.get(0).setPrefWidth(contentWidth * 0.34); // Titolo
-                columns.get(1).setPrefWidth(contentWidth * 0.13); // Tipo
-                columns.get(2).setPrefWidth(contentWidth * 0.22); // Stato
-                columns.get(3).setPrefWidth(contentWidth * 0.11); // Prio
-                columns.get(4).setPrefWidth(contentWidth * 0.20); // Reporter
-            }
-        });
-    }
-
-    private void setupRowDoubleClick() {
-        issuesTable.setOnMouseClicked(event -> {
-            if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
-                issuesTable.getSelectionModel().getSelectedValues().stream()
-                        .findFirst()
-                        .ifPresent(selectedIssue ->
-                                ContentRouter.loadView("/view/IssueDetailView.fxml", selectedIssue)
-                        );
+                columns.get(0).setPrefWidth(contentWidth * 0.34);
+                columns.get(1).setPrefWidth(contentWidth * 0.13);
+                columns.get(2).setPrefWidth(contentWidth * 0.22);
+                columns.get(3).setPrefWidth(contentWidth * 0.11);
+                columns.get(4).setPrefWidth(contentWidth * 0.20);
             }
         });
     }
 
     private void setupContextMenu() {
         contextMenu = new ContextMenu();
-        issuesTable.setOnContextMenuRequested(event ->
-                showContextMenu(issuesTable, event.getScreenX(), event.getScreenY())
-        );
+        issuesTable.setOnContextMenuRequested(event -> showContextMenu(issuesTable, event.getScreenX(), event.getScreenY()));
     }
 
     private void showContextMenu(javafx.scene.Node anchor, double screenX, double screenY) {
         Issue selected = issuesTable.getSelectionModel().getSelectedValues().stream().findFirst().orElse(null);
         if (selected == null) return;
-
         contextMenu.getItems().clear();
-
-        // 1. AVANZA STATO (Se non è DONE)
         if (selected.getStato() != null && !selected.getStato().name().equals("DONE")) {
             MenuItem itemAvanza = new MenuItem("Avanza Stato");
             itemAvanza.setOnAction(e -> handleAvanzamento(selected));
             contextMenu.getItems().add(itemAvanza);
         }
-
-        // 2. ELIMINA ISSUE (Sempre visibile perché sono "Own Issues")
         MenuItem itemElimina = new MenuItem("Elimina Issue");
         itemElimina.setStyle("-fx-text-fill: #ff4444;");
         itemElimina.setOnAction(e -> handleEliminazione(selected));
         contextMenu.getItems().add(itemElimina);
-
         contextMenu.show(anchor, screenX, screenY);
     }
 
@@ -266,31 +290,21 @@ public class VisualizzazioneOwnIssuesController {
             issueService.avanzaStato(issue);
             loadIssuesData();
             AlertUtil.showInfo("Successo", "Stato issue aggiornato correttamente");
-        } catch (InterruptedException ex) {
-            Thread.currentThread().interrupt();
-            AlertUtil.showError("Errore", "Operazione interrotta.");
         } catch (Exception e) {
-            // Qui gestiamo errori del service, inclusi quelli di ApiErrorHandler
             AlertUtil.handleException(e);
         }
     }
 
     private void handleEliminazione(Issue issue) {
         boolean confirm = AlertUtil.showConfirmation("Elimina", "Sei sicuro di voler eliminare questa tua segnalazione?");
-
         if (confirm) {
             try {
                 issueService.deleteIssue(issue);
                 tableData.remove(issue);
-                // Refresh tabella
                 issuesTable.setItems(null);
                 issuesTable.setItems(tableData);
                 AlertUtil.showInfo("Eliminata", "Issue rimossa con successo.");
-            } catch (InterruptedException ex) {
-                Thread.currentThread().interrupt();
-                AlertUtil.showError("Errore", "Operazione interrotta.");
             } catch (Exception e) {
-                // Gestione errori API
                 AlertUtil.handleException(e);
             }
         }
