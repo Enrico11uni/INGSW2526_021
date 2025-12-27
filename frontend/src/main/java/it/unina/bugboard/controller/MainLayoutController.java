@@ -146,12 +146,16 @@ public class MainLayoutController {
             Stage stage = (Stage) contentArea.getScene().getWindow();
             stage.setMinWidth(0);
             stage.setMinHeight(0);
-            stage.setResizable(false);
+            stage.setMaximized(false);
 
             SceneManager.switchScene(stage, "/view/LoginView.fxml", "BugBoard - Login", false);
 
+            stage.setResizable(false);
+
             stage.sizeToScene();
+
             stage.centerOnScreen();
+
         } catch (IOException ex) {
             AlertUtil.showError("Errore Logout", "Impossibile tornare alla schermata di login.");
             ex.printStackTrace();
