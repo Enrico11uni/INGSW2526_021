@@ -47,12 +47,7 @@
                         </image>
                     </ImageView>
 
-                    <MenuButton fx:id="userMenuButton" styleClass="user-menu-button" text="Username">
-                        <items>
-                            <MenuItem fx:id="settingsMenuItem" text="Settings" />
-                            <MenuItem fx:id="logoutMenuItem" onAction="#onLogoutClick" text="Logout" />
-                        </items>
-                    </MenuButton>
+                    <MenuButton fx:id="userMenuButton" styleClass="user-menu-button" text="Username" />
                 </HBox>
             </children>
         </HBox>

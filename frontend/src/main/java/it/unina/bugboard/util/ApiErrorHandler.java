@@ -30,6 +30,8 @@ public class ApiErrorHandler {
         }
 
         switch (response.statusCode()) {
+            case 400:
+                throw new BugBoardException(errorMessage);
             case 401:
                 throw new LoginException(errorMessage);
             case 403:

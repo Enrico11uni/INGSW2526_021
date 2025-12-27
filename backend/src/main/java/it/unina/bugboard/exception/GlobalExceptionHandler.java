@@ -34,8 +34,8 @@ public class GlobalExceptionHandler {
     }
 
     // InvalidStateTransitionException: Errore 400
-    @ExceptionHandler(InvalidStateTransitionException.class)
-    public ResponseEntity<ErrorResponse> handleInvalidStateTransitionException(InvalidStateTransitionException ex){
+    @ExceptionHandler(InvalidInputException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidStateTransitionException(InvalidInputException ex){
         return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
 

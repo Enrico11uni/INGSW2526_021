@@ -1,22 +1,23 @@
 package it.unina.bugboard.service;
 
 import it.unina.bugboard.dto.UtenteDTO;
-import it.unina.bugboard.exception.InvalidCredentialsException;
-import it.unina.bugboard.exception.PermissionDeniedException;
-import it.unina.bugboard.exception.ResourceAlreadyExistsException;
-import it.unina.bugboard.exception.ResourceNotFoundException;
+import it.unina.bugboard.exception.*;
 import it.unina.bugboard.model.Utente;
 import it.unina.bugboard.repositoryInt.UtenteRepositoryInt;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
+import java.util.regex.Pattern;
 
 @Service
 public class UtenteService {
 
     private final UtenteRepositoryInt utenteRepository;
     private final PasswordEncoder passwordEncoder;
+    private static final String PASSWORD_PATTERN =
+            "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!_]).{8,}$";
+    private static final Pattern pattern = Pattern.compile(PASSWORD_PATTERN);
 
     // Constructor Injection (Invece di @Autowired sui campi)
     // Rende la classe testabile e le dipendenze chiare (e finali).
@@ -25,9 +26,10 @@ public class UtenteService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    @Transactional // Se qualcosa fallisce il DB torna indietro (rollback)
+    @Transactional
     public UtenteDTO creaNuovaUtenza(UtenteDTO datiNuovoUtente, Long idRichiedente) {
         verificaPermessiAmministratore(idRichiedente);
+        validaRobustezzaPassword(datiNuovoUtente.getPassword());
         validaMailUnica(datiNuovoUtente.getEmail());
         Utente nuovoUtente = costruisciNuovoUtente(datiNuovoUtente);
         Utente utenteSalvatoConId = utenteRepository.save(nuovoUtente);
@@ -65,12 +67,12 @@ public class UtenteService {
 
     @Transactional
     public UtenteDTO modificaPassword(Long id, String vecchiaPassword, String nuovaPassword) {
+        validaRobustezzaPassword(nuovaPassword);
         Utente utente = trovaUtenteOErrore(id);
         controllaPassword(vecchiaPassword, utente.getPassword());
         String nuovaPasswordHash = passwordEncoder.encode(nuovaPassword);
         utente.cambiaPassword(nuovaPasswordHash);
         Utente utenteSalvato = utenteRepository.save(utente);
-
         return UtenteDTO.fromEntity(utenteSalvato);
     }
 
@@ -112,6 +114,14 @@ public class UtenteService {
             throw new InvalidCredentialsException("Credenziali non valide");
         }
         return true;
+    }
+
+    private void validaRobustezzaPassword(String password) {
+        if (password == null || !pattern.matcher(password).matches()) {
+            throw new InvalidInputException(
+                    "La password deve avere almeno 8 caratteri, una maiuscola, una minuscola, un numero e un carattere speciale."
+            );
+        }
     }
 
     private Utente trovaUtenteOErrore(Long id) {

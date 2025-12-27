@@ -44,6 +44,17 @@ public class IssueService {
         return mapper.readValue(response.body(), Issue.class);
     }
 
+    // Questo chiama il backend su /api/issues/{id} che restituisce l'immagine COMPLETA
+    public Issue getIssueById(Long idIssue) throws IOException, InterruptedException, BugBoardException {
+        HttpRequest request = getAuthRequest(BASE_URI + "/" + idIssue)
+                .GET()
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        ApiErrorHandler.handleResponse(response);
+        return mapper.readValue(response.body(), Issue.class);
+    }
+
     public List<Issue> getOwnIssues() throws IOException, InterruptedException, BugBoardException {
         HttpRequest request = getAuthRequest(BASE_URI + "/own-issues")
                 .GET()

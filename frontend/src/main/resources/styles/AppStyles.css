@@ -510,3 +510,38 @@
     -fx-background-color: #ff1744; /* Rosso più acceso all'hover */
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 4, 0, 0, 1);
 }
+
+
+/* =================================================================
+  11. USER MENU STYLES
+================================================================= */
+
+/* 1. Stile base per la voce informativa */
+.menu-role-header {
+    -fx-font-family: 'Poppins';
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-text-fill: #0078D7; /* Colore Blue BugBoard */
+    -fx-opacity: 1.0 !important; /* Assicura che si veda bene anche se disabled */
+    -fx-padding: 5px 12px 5px 12px;
+}
+
+/* 2. FIX CLIC E HOVER: Rimuove l'evidenziazione al passaggio del mouse */
+.menu-role-header:hover,
+.menu-role-header:focused,
+.menu-role-header:showing {
+    -fx-background-color: transparent !important; /* Nessuno sfondo grigio/blu */
+    -fx-cursor: default; /* Il cursore rimane freccia, non manina */
+}
+
+/* 3. Assicura che il testo rimanga blu e non diventi bianco/nero all'hover */
+.menu-role-header:hover .label,
+.menu-role-header:focused .label {
+    -fx-text-fill: #0078D7 !important;
+}
+
+/* Opzionale: Se vuoi che il nome (ADMIN) nella navbar sia rosso o diverso */
+.admin-badge-text {
+    -fx-text-fill: #d32f2f; /* Rosso scuro */
+    -fx-font-weight: bold;
+}

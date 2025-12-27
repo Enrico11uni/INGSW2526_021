@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import io.github.palexdev.materialfx.controls.MFXComboBox?>
+<?import io.github.palexdev.materialfx.controls.MFXPasswordField?>
+<?import io.github.palexdev.materialfx.controls.MFXTextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane fx:id="rootPane" stylesheets="@../styles/AppStyles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unina.bugboard.controller.CreateUsersController">
+
+    <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="500.0" spacing="15.0" styleClass="form-container">
+
+        <Label styleClass="form-title" text="Crea Nuova Utenza" />
+        <Label styleClass="form-label" text="Inserisci i dati per registrare un nuovo utente" />
+
+        <VBox spacing="20.0">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+
+            <HBox spacing="15.0">
+                <MFXTextField fx:id="nomeField" floatMode="DISABLED" floatingText="Nome" prefHeight="45.0" prefWidth="220.0" promptText="Nome" styleClass="mfx-input" HBox.hgrow="ALWAYS" />
+                <MFXTextField fx:id="cognomeField" floatMode="DISABLED" floatingText="Cognome" prefHeight="45.0" prefWidth="220.0" promptText="Cognome" styleClass="mfx-input" HBox.hgrow="ALWAYS" />
+            </HBox>
+
+            <MFXTextField fx:id="emailField" floatMode="DISABLED" floatingText="Email Aziendale" prefHeight="45.0" prefWidth="460.0" promptText="Email Aziendale" styleClass="mfx-input" />
+
+            <MFXPasswordField fx:id="passwordField" floatMode="DISABLED" floatingText="Password Iniziale" prefHeight="45.0" prefWidth="460.0" promptText="Password Iniziale" styleClass="mfx-input" />
+
+            <MFXComboBox fx:id="ruoloCombo" floatMode="DISABLED" floatingText="Ruolo Assegnato" prefHeight="45.0" prefWidth="460.0" promptText="Ruolo Assegnato" styleClass="mfx-combo" />
+        </VBox>
+
+        <MFXButton fx:id="creaButton" buttonType="RAISED" prefHeight="50.0" prefWidth="250.0" styleClass="button-field-style, submit-button" text="REGISTRA UTENTE">
+            <VBox.margin>
+                <Insets top="10.0" />
+            </VBox.margin>
+        </MFXButton>
+
+    </VBox>
+</StackPane>

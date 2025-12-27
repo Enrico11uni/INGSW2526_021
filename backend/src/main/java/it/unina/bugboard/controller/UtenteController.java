@@ -45,6 +45,14 @@ public class UtenteController {
         return ResponseEntity.ok(utenteAggiornato);
     }
 
+    @PostMapping
+    public ResponseEntity<UtenteDTO> creaUtente(@RequestBody UtenteDTO nuovoUtente, Authentication authentication) {
+        String emailAdmin = authentication.getName();
+        Long idAdmin = utenteService.getIdByEmail(emailAdmin);
+        UtenteDTO created = utenteService.creaNuovaUtenza(nuovoUtente, idAdmin);
+        return ResponseEntity.status(org.springframework.http.HttpStatus.CREATED).body(created);
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<UtenteDTO> eliminaUtente(@PathVariable Long id) {
         return ResponseEntity.ok(utenteService.eliminaUtente(id));

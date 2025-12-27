@@ -67,8 +67,10 @@ public class InserimentoIssueController {
     private void setupListeners() {
         uploadButton.setOnAction(e -> handleImageUpload());
         creaButton.setOnAction(e -> handleIssueCreation());
-        // Listener per rimuovere l'immagine
         removeImageButton.setOnAction(e -> handleRemoveImage());
+
+        makeComboOpenOnClick(tipologiaCombo);
+        makeComboOpenOnClick(prioritaCombo);
     }
 
     private void handleImageUpload() {
@@ -99,7 +101,6 @@ public class InserimentoIssueController {
         }
     }
 
-    // --- NUOVO METODO PER RIMUOVERE L'IMMAGINE ---
     private void handleRemoveImage() {
         this.immagineBytes = null;          // Cancella i dati
         anteprimaImmagine.setImage(null);   // Pulisce la view
@@ -107,9 +108,6 @@ public class InserimentoIssueController {
         imagePreviewContainer.setVisible(false); // Nasconde tutto il blocco
     }
 
-    // ... (Il resto dei metodi: handleIssueCreation, buildIssueFromForm, startIssueCreationTask, etc. rimangono uguali) ...
-
-    // Riporto setupEnterKeyNavigation per completezza
     private void setupEnterKeyNavigation() {
         titoloField.setOnKeyPressed(event -> {
             if (event.getCode() == javafx.scene.input.KeyCode.ENTER) descrizioneArea.requestFocus();
@@ -131,7 +129,6 @@ public class InserimentoIssueController {
         });
     }
 
-    // ... Metodi helper per creazione issue ...
     private void handleIssueCreation() {
         if (!isInputValid()) return;
         setProcessingState(true);
@@ -149,7 +146,6 @@ public class InserimentoIssueController {
         return issue;
     }
 
-    // ... (restanti metodi helper uguali a prima) ...
     private void startIssueCreationTask(Issue issue) {
         Task<Issue> task = new Task<>() {
             @Override protected Issue call() throws Exception { return issueService.createIssue(issue); }
@@ -184,4 +180,16 @@ public class InserimentoIssueController {
         creaButton.setDisable(isProcessing);
         creaButton.setText(isProcessing ? "Salvataggio..." : "CREA ISSUE");
     }
+
+    private void makeComboOpenOnClick(MFXComboBox<?> combo) {
+        // Il filtro cattura l'evento PRIMA che lo prenda la casella di testo interna.
+        combo.addEventFilter(javafx.scene.input.MouseEvent.MOUSE_PRESSED, event -> {
+            if (event.getButton() == javafx.scene.input.MouseButton.PRIMARY) {
+                if (!combo.isShowing()) {
+                    combo.show();
+                }
+            }
+        });
+    }
+
 }
