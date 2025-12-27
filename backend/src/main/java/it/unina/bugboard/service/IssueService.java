@@ -42,7 +42,7 @@ public class IssueService {
     public List<IssueDTO> getAllIssues() {
         return issueRepository.findAll()
                 .stream()
-                .map(IssueDTO::fromEntityLite)
+                .map(IssueDTO::fromEntity)
                 .toList();
     }
 
@@ -50,7 +50,7 @@ public class IssueService {
     public List<IssueDTO> getIssuesByStato(StatoIssue stato) {
         return issueRepository.findByStato(stato)
                 .stream()
-                .map(IssueDTO::fromEntityLite)
+                .map(IssueDTO::fromEntity)
                 .toList();
     }
 
@@ -58,7 +58,7 @@ public class IssueService {
     public List<IssueDTO> getIssuesByType(Tipologia tipo) {
         return issueRepository.findByTipo(tipo)
                 .stream()
-                .map(IssueDTO::fromEntityLite)
+                .map(IssueDTO::fromEntity)
                 .toList();
     }
 
@@ -66,7 +66,7 @@ public class IssueService {
     public List<IssueDTO> getIssuesByPriority(Priorita priorita){
         return issueRepository.findByPriorita(priorita)
                 .stream()
-                .map(IssueDTO::fromEntityLite)
+                .map(IssueDTO::fromEntity)
                 .toList();
     }
 
@@ -76,7 +76,7 @@ public class IssueService {
         Utente reporter = utenteService.getEntityById(idReporter);
         return issueRepository.findByReporter(reporter)
                 .stream()
-                .map(IssueDTO::fromEntityLite)
+                .map(IssueDTO::fromEntity)
                 .toList();
     }
 
@@ -85,7 +85,7 @@ public class IssueService {
         Issue issue = trovaIssue(idIssue);
         avanzaStato(issue);
         Issue issueAggiornata = issueRepository.save(issue);
-        return IssueDTO.fromEntityLite(issueAggiornata);
+        return IssueDTO.fromEntity(issueAggiornata);
     }
 
     @Transactional
@@ -97,7 +97,7 @@ public class IssueService {
 
         issueRepository.delete(issueDaCancellare);
 
-        return IssueDTO.fromEntityLite(issueDaCancellare);
+        return IssueDTO.fromEntity(issueDaCancellare);
     }
 
     @Transactional(readOnly = true)

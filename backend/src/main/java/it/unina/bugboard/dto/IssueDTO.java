@@ -53,23 +53,6 @@ public class IssueDTO {
         return dto;
     }
 
-    // Mette l'immagine a NULL per rendere il JSON leggerissimo e veloce.
-    public static IssueDTO fromEntityLite(Issue issue) {
-        IssueDTO dto = new IssueDTO();
-        dto.setIdIssue(issue.getIdIssue());
-        dto.setTitolo(issue.getTitolo());
-        dto.setDescrizione(issue.getDescrizione());
-        dto.setTipo(issue.getTipo());
-        dto.setStato(issue.getStato());
-        dto.setPriorita(issue.getPriorita());
-
-        dto.setImmagine(null);
-
-        dto.setDataCreazione(issue.getDataCreazione());
-        mapReporter(dto, issue.getReporter());
-        return dto;
-    }
-
     private static void mapReporter(IssueDTO dto, Utente reporter) {
         if (reporter != null) {
             dto.setReporterId(reporter.getIdUtente());

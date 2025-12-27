@@ -1,14 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import io.github.palexdev.materialfx.controls.MFXScrollPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
+<AnchorPane styleClass="dashboard-background" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unina.bugboard.controller.IssueDetailController">
 
+    <StackPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+        <StackPane styleClass="content-wrapper" style="-fx-padding: 25;">
+            <VBox spacing="15.0">
+
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <MFXButton onAction="#goBack" styleClass="action-button" text="← Indietro" />
+                    <Label fx:id="lblPageTitle" styleClass="section-title" text="Dettaglio Issue" />
+                </HBox>
+
+                <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+
+                    <StackPane HBox.hgrow="ALWAYS" minWidth="0" styleClass="form-container">
+                        <MFXScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+                            <VBox spacing="20.0" style="-fx-padding: 15;">
+
+                                <VBox spacing="8">
+                                    <Label fx:id="lblTitolo" styleClass="stats-value" style="-fx-font-size: 24px;" wrapText="true" />
+                                    <HBox spacing="10">
+                                        <HBox fx:id="boxTipo" />
+                                        <HBox fx:id="boxPriorita" />
+                                        <HBox fx:id="boxStato" />
+                                    </HBox>
+                                </VBox>
+
+                                <VBox spacing="5">
+                                    <Label text="Segnalato da:" styleClass="form-label"/>
+                                    <Label fx:id="lblReporter" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                                </VBox>
+
+                                <VBox spacing="5">
+                                    <Label text="Descrizione:" styleClass="form-label"/>
+                                    <Label fx:id="lblDescrizione" style="-fx-text-fill: #e0e0e0; -fx-font-size: 14px;" wrapText="true" />
+                                </VBox>
+
+                                <VBox spacing="8">
+                                    <Label text="Allegato (Clicca per ingrandire):" styleClass="form-label"/>
+
+                                    <StackPane styleClass="image-preview"
+                                               style="-fx-background-color: rgba(0,0,0,0.2); -fx-background-radius: 10; -fx-padding: 10;"
+                                               onMouseClicked="#openImageModal">
+                                        <ImageView fx:id="imageViewSmall" fitHeight="200.0" fitWidth="350.0" preserveRatio="true" />
+                                        <Label fx:id="lblNoImage" text="Nessuna immagine presente" textFill="#909090"/>
+                                    </StackPane>
+                                </VBox>
+                            </VBox>
+                        </MFXScrollPane>
+                    </StackPane>
+
+                    <StackPane prefWidth="340.0" minWidth="340.0" maxWidth="340.0" styleClass="table-card" style="-fx-padding: 0;">
+                        <BorderPane style="-fx-padding: 15;">
+
+                            <top>
+                                <Label text="Commenti" styleClass="section-subtitle" BorderPane.alignment="TOP_LEFT" style="-fx-padding: 0 0 10 0;"/>
+                            </top>
+
+                            <center>
+                                <MFXScrollPane fx:id="scrollChat" fitToWidth="true" style="-fx-background-color: transparent;">
+                                    <VBox fx:id="chatContainer" spacing="12.0" style="-fx-padding: 5;" />
+                                </MFXScrollPane>
+                            </center>
+
+                            <bottom>
+                                <HBox spacing="10.0" alignment="BOTTOM_CENTER" style="-fx-padding: 15 0 0 0;">
+                                    <TextArea fx:id="txtCommento" promptText="Scrivi..." wrapText="true" prefRowCount="2" maxHeight="50" HBox.hgrow="ALWAYS" styleClass="custom-text-area"/>
+                                    <MFXButton text="Invia" onAction="#sendComment" styleClass="action-button" style="-fx-min-width: 60; -fx-background-color: #4fc3f7; -fx-text-fill: white; -fx-font-size: 12px;" />
+                                </HBox>
+                            </bottom>
+                        </BorderPane>
+                    </StackPane>
+
+                </HBox>
+            </VBox>
+        </StackPane>
+
+        <StackPane fx:id="imageModal" visible="false" style="-fx-background-color: rgba(0,0,0,0.9);" onMouseClicked="#closeImageModal">
+            <ImageView fx:id="imageViewFull" preserveRatio="true" fitHeight="800" fitWidth="1200" />
+            <Label text="Clicca ovunque per chiudere" textFill="white" StackPane.alignment="BOTTOM_CENTER" style="-fx-padding: 20; -fx-font-style: italic;"/>
+        </StackPane>
+
+    </StackPane>
 </AnchorPane>

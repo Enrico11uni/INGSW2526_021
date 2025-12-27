@@ -8,12 +8,12 @@ import it.unina.bugboard.model.Issue;
 import it.unina.bugboard.service.IssueService;
 import it.unina.bugboard.util.AlertUtil;
 import it.unina.bugboard.util.AnimationUtil;
-import it.unina.bugboard.util.ContentRouter;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.logging.Logger;
 import it.unina.bugboard.util.UtenteSession;
+import javafx.stage.Stage;
 
 public class VisualizzazioneAllIssuesController {
 
@@ -251,15 +252,51 @@ public class VisualizzazioneAllIssuesController {
     }
 
     private void setupRowDoubleClick() {
-        issuesTable.setOnMouseClicked(event -> {
+        issuesTable.addEventFilter(javafx.scene.input.MouseEvent.MOUSE_CLICKED, event -> {
             if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
-                issuesTable.getSelectionModel().getSelectedValues().stream()
-                        .findFirst()
-                        .ifPresent(selectedIssue ->
-                                ContentRouter.loadView("/view/IssueDetailView.fxml",selectedIssue)
-                        );
+                Issue selected = issuesTable.getSelectionModel().getSelectedValues().stream().findFirst().orElse(null);
+
+                if (selected != null) {
+                    openDetailPopup(selected); // <--- Chiamiamo il metodo popup
+                    event.consume();
+                }
             }
         });
+    }
+
+    // Metodo privato per creare e aprire la finestra
+    private void openDetailPopup(Issue issue) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/IssueDetailView.fxml"));
+            javafx.scene.Parent root = loader.load();
+
+            // Passiamo i dati al controller
+            IssueDetailController controller = loader.getController();
+            controller.setModel(issue);
+
+            // Creiamo la nuova finestra (Stage)
+            Stage stage = new Stage();
+            stage.setTitle("Dettaglio Issue #" + issue.getIdIssue());
+
+            // Impostiamo Modality.APPLICATION_MODAL così non puoi cliccare sotto finché non chiudi questa
+            stage.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+
+            javafx.scene.Scene scene = new javafx.scene.Scene(root);
+
+            // Aggiungiamo il CSS per mantenere lo stile
+            scene.getStylesheets().add(getClass().getResource("/styles/AppStyles.css").toExternalForm());
+
+            stage.setScene(scene);
+
+            // Dimensioni comode per il popup
+            stage.setWidth(1100);
+            stage.setHeight(750);
+
+            stage.showAndWait(); // Mostra e aspetta
+
+        } catch (Exception e) {
+            AlertUtil.showError("Errore apertura dettaglio", e.getMessage());
+        }
     }
 
     private void setupContextMenu() {

@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/commenti")
+@RequestMapping("/api")
 public class CommentoController {
 
     private final CommentoService commentoService;
@@ -23,19 +23,19 @@ public class CommentoController {
         this.utenteService = utenteService;
     }
 
-    @PostMapping
-    public ResponseEntity<CommentoDTO> creaCommento(@Valid @RequestBody CommentoDTO dto, @RequestParam Long issueId, Authentication authentication) {
+    @PostMapping("/issues/{idIssue}/commenti")
+    public ResponseEntity<CommentoDTO> creaCommento(@Valid @RequestBody CommentoDTO dto, @PathVariable("idIssue") Long issueId, Authentication authentication) {
         Long autoreId = getUserIdFromAuth(authentication);
         CommentoDTO commentoCreato = commentoService.creaNuovoCommento(dto, autoreId, issueId);
         return ResponseEntity.status(HttpStatus.CREATED).body(commentoCreato);
     }
 
-    @GetMapping("/issue/{issueId}")
-    public ResponseEntity<List<CommentoDTO>> getByIssue(@PathVariable Long issueId) {
+    @GetMapping("/issues/{idIssue}/commenti")
+    public ResponseEntity<List<CommentoDTO>> getByIssue(@PathVariable("idIssue") Long issueId) {
         return ResponseEntity.ok(commentoService.getCommentoByIdIssue(issueId));
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/commenti/{id}")
     public ResponseEntity<CommentoDTO> eliminaCommento(@PathVariable Long id, Authentication authentication) {
         Long utenteLoggatoId = getUserIdFromAuth(authentication);
         CommentoDTO commentoEliminato = commentoService.eliminaCommento(id, utenteLoggatoId);

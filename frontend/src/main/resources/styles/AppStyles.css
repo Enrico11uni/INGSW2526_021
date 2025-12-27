@@ -511,7 +511,6 @@
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 4, 0, 0, 1);
 }
 
-
 /* =================================================================
   11. USER MENU STYLES
 ================================================================= */
@@ -544,4 +543,68 @@
 .admin-badge-text {
     -fx-text-fill: #d32f2f; /* Rosso scuro */
     -fx-font-weight: bold;
+}
+
+/* =================================================================
+   12. CHAT & IMAGE STYLES (Nuova Sezione)
+================================================================= */
+
+/* --- STILI PER LE BOLLE DELLA CHAT --- */
+
+/* Messaggi inviati da me (Allineati a destra, Azzurri) */
+.chat-bubble-me {
+    -fx-background-color: rgba(79, 195, 247, 0.25); /* Azzurro BugBoard trasparente */
+    -fx-background-radius: 15 15 0 15; /* Arrotondamento: AltoSx, AltoDx, BassoDx (Punta), BassoSx */
+    -fx-border-color: rgba(79, 195, 247, 0.5);
+    -fx-border-width: 1px;
+    -fx-padding: 8 12 8 12;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 3, 0, 1, 1);
+}
+
+/* Messaggi inviati dagli altri (Allineati a sinistra, Grigio/Bianco) */
+.chat-bubble-other {
+    -fx-background-color: rgba(255, 255, 255, 0.1); /* Bianco trasparente */
+    -fx-background-radius: 15 15 15 0; /* Punta in basso a sinistra */
+    -fx-border-color: rgba(255, 255, 255, 0.2);
+    -fx-border-width: 1px;
+    -fx-padding: 8 12 8 12;
+}
+
+/* Nome Utente sopra il messaggio */
+.chat-user-label {
+    -fx-text-fill: #4fc3f7; /* Azzurro acceso */
+    -fx-font-family: 'Poppins Bold';
+    -fx-font-size: 11px;
+}
+
+/* Se il messaggio è mio, il nome "Tu" lo facciamo grigio chiaro per non stancare */
+.chat-bubble-me .chat-user-label {
+    -fx-text-fill: #e0e0e0;
+}
+
+/* Il testo del messaggio vero e proprio */
+.chat-msg-label {
+    -fx-text-fill: white;
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 13px;
+}
+
+/* La data piccola in basso a destra */
+.chat-date-label {
+    -fx-text-fill: rgba(255,255,255,0.5); /* Bianco al 50% */
+    -fx-font-size: 10px;
+    -fx-padding: 2 0 0 0;
+}
+
+/* --- STILI PER LE IMMAGINI --- */
+
+/* Cursore "mano" quando passi sopra l'anteprima dell'immagine */
+.image-preview {
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 5, 0, 0, 0);
+}
+
+/* Effetto hover sull'anteprima (diventa leggermente più luminosa) */
+.image-preview:hover {
+    -fx-opacity: 0.9;
 }
