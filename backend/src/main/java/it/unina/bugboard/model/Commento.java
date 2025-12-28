@@ -3,6 +3,7 @@ package it.unina.bugboard.model;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 @Entity
 public class Commento {
@@ -12,7 +13,7 @@ public class Commento {
     private Long idCommento;
     @Column(nullable = false, length = 2000)
     private String testo;
-    private LocalDateTime dataCreazione;
+    private final LocalDateTime dataCreazione;
     @ManyToOne
     @JoinColumn(name = "autore_id", nullable = false)
     private Utente autore;
@@ -21,7 +22,7 @@ public class Commento {
     private Issue issue;
 
     public Commento() {
-        this.dataCreazione = LocalDateTime.now();
+        this.dataCreazione = LocalDateTime.now((ZoneId.of("Europe/Rome")));
     }
 
     public Commento(String testo, Utente autore, Issue issue) {
@@ -30,16 +31,6 @@ public class Commento {
         this.autore = autore;
         this.issue = issue;
     }
-
-    // Si potrebbe eliminare, non viene mai richiamata e
-    // non abbiamo previsto la possibilità di modificare un commento
-    /* public boolean correggiTesto(String nuovoTesto) {
-        if(nuovoTesto != null && !nuovoTesto.isBlank()) {
-            this.testo = nuovoTesto.strip();
-            return true;
-        }
-        return false;
-    } */
 
     // Getter
     public Long getIdCommento() {

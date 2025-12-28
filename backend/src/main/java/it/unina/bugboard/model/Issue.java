@@ -3,6 +3,7 @@ package it.unina.bugboard.model;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,7 +35,7 @@ public class Issue {
     public Issue() {
         // Inizializzazione sicura per evitare NullPointerException
         this.stato = StatoIssue.TODO;
-        this.dataCreazione = LocalDateTime.now();
+        this.dataCreazione = LocalDateTime.now((ZoneId.of("Europe/Rome")));
         this.elencoCommenti = new ArrayList<>();
     }
 
