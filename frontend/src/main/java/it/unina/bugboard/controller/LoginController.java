@@ -23,7 +23,7 @@ public class LoginController {
     private final AuthService authService = new AuthService();
 
     private static final String MAIN_LAYOUT_FXML = "/view/MainLayout.fxml";
-    private static final String HOME_TITLE = "BugBoard - Dashboard";
+    private static final String HOME_TITLE = "BugBoard";
 
     @FXML private StackPane rootPane;
     @FXML private MFXTextField emailField;

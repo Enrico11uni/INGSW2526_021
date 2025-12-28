@@ -158,7 +158,6 @@ public class MainLayoutController {
 
         } catch (IOException ex) {
             AlertUtil.showError("Errore Logout", "Impossibile tornare alla schermata di login.");
-            ex.printStackTrace();
         }
     }
 }

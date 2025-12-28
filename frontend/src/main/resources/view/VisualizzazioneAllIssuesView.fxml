@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
 <?import io.github.palexdev.materialfx.controls.MFXTableView?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.effect.ColorAdjust?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
@@ -16,8 +21,28 @@
                AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
         <VBox spacing="18.0" alignment="TOP_CENTER">
             <children>
-                <Label text="Tutte le issue" styleClass="section-title" />
 
+                <StackPane maxWidth="1000" StackPane.alignment="CENTER">
+                    <children>
+                        <Label text="Tutte le issue" styleClass="section-title" StackPane.alignment="CENTER"/>
+
+                        <MFXButton onAction="#onRefreshClick" styleClass="refresh-button" text="" StackPane.alignment="CENTER_RIGHT">
+                            <graphic>
+                                <ImageView fitHeight="22.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../icons/refresh_icon.png" />
+                                    </image>
+                                    <effect>
+                                        <ColorAdjust brightness="1.0" />
+                                    </effect>
+                                </ImageView>
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Aggiorna tabella" />
+                            </tooltip>
+                        </MFXButton>
+                    </children>
+                </StackPane>
                 <StackPane styleClass="table-card" maxWidth="1000" StackPane.alignment="CENTER">
                     <VBox spacing="10" alignment="TOP_CENTER">
                         <children>

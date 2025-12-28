@@ -264,6 +264,20 @@ public class VisualizzazioneAllIssuesController {
         });
     }
 
+    // metodo del tasto di aggiornamento
+    @FXML
+    private void onRefreshClick(){
+        issuesTable.setDisable(true);
+        loadIssuesData();
+
+        new java.util.Timer().schedule(new java.util.TimerTask() {
+            @Override
+            public void run() {
+                javafx.application.Platform.runLater(() -> issuesTable.setDisable(false));
+            }
+        }, 500); // Mezzo secondo di "freeze" tasto
+    }
+
     // Metodo privato per creare e aprire la finestra
     private void openDetailPopup(Issue issue) {
         try {

@@ -77,7 +77,6 @@ public class IssueDetailController implements DataInitializable<Issue> {
     // --------------------------------------------
 
     private void setupUI() {
-        lblPageTitle.setText("Issue #" + currentIssue.getIdIssue());
         lblTitolo.setText(currentIssue.getTitolo());
         lblDescrizione.setText(currentIssue.getDescrizione());
         lblReporter.setText(currentIssue.getReporterNome());
@@ -244,12 +243,11 @@ public class IssueDetailController implements DataInitializable<Issue> {
 
     @FXML
     private void goBack() {
-        // Recuperiamo lo Stage (la finestra) a partire da un elemento qualsiasi della scena
-        Stage stage = (Stage) lblPageTitle.getScene().getWindow();
+        Stage stage = (Stage) lblTitolo.getScene().getWindow();
         stage.close();
     }
 
-    // Logica Badge (Copiata)
+
     private void setupBadge(HBox container, String text, String category) {
         container.getChildren().clear();
         Label label = new Label(text.toUpperCase());

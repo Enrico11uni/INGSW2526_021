@@ -546,7 +546,7 @@
 }
 
 /* =================================================================
-   12. CHAT & IMAGE STYLES (Nuova Sezione)
+   12. CHAT & IMAGE STYLES
 ================================================================= */
 
 /* --- STILI PER LE BOLLE DELLA CHAT --- */
@@ -607,4 +607,31 @@
 /* Effetto hover sull'anteprima (diventa leggermente più luminosa) */
 .image-preview:hover {
     -fx-opacity: 0.9;
+}
+
+/* =================================================================
+   13. STYLES PER IL BOTTONE DI AGGIORNAMENTO
+================================================================= */
+.refresh-button {
+    -fx-background-color: rgba(255, 255, 255, 0.15); /* Sfondo semi-trasparente */
+    -fx-background-radius: 8px;
+    -fx-border-color: rgba(255, 255, 255, 0.3);
+    -fx-border-radius: 8px;
+    -fx-min-width: 38px;
+    -fx-min-height: 38px;
+    -fx-max-width: 38px;
+    -fx-max-height: 38px;
+    -fx-padding: 0; /* Centra l'icona */
+    -fx-cursor: hand;
+    -fx-alignment: CENTER;
+}
+
+.refresh-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.3); /* Più chiaro all'hover */
+    -fx-border-color: #4fc3f7; /* Bordo azzurro */
+    -fx-effect: dropshadow(three-pass-box, rgba(79, 195, 247, 0.4), 8, 0, 0, 0);
+}
+
+.refresh-button:pressed {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
 }

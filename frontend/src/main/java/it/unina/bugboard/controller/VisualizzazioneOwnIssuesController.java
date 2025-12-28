@@ -16,18 +16,14 @@ import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-import java.io.IOException;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -141,6 +137,20 @@ public class VisualizzazioneOwnIssuesController {
         } catch (Exception e) {
             AlertUtil.showError("Errore apertura dettaglio", e.getMessage());
         }
+    }
+
+    // metodo del tasto di aggiornamento
+    @FXML
+    private void onRefreshClick(){
+        issuesTable.setDisable(true);
+        loadIssuesData();
+
+        new java.util.Timer().schedule(new java.util.TimerTask() {
+            @Override
+            public void run() {
+                javafx.application.Platform.runLater(() -> issuesTable.setDisable(false));
+            }
+        }, 500); // Mezzo secondo di "freeze" tasto
     }
 
     // --- METODI STANDARD PER TABELLA ---

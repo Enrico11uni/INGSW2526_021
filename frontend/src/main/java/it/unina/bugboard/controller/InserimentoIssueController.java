@@ -97,7 +97,6 @@ public class InserimentoIssueController {
 
         } catch (IOException ex) {
             AlertUtil.showError("Errore File", "Impossibile leggere il file selezionato.");
-            ex.printStackTrace();
         }
     }
 
