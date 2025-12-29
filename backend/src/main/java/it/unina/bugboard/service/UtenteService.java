@@ -3,7 +3,7 @@ package it.unina.bugboard.service;
 import it.unina.bugboard.dto.UtenteDTO;
 import it.unina.bugboard.exception.*;
 import it.unina.bugboard.model.Utente;
-import it.unina.bugboard.repositoryInt.UtenteRepositoryInt;
+import it.unina.bugboard.repository.UtenteRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,15 +13,15 @@ import java.util.regex.Pattern;
 @Service
 public class UtenteService {
 
-    private final UtenteRepositoryInt utenteRepository;
+    private final UtenteRepository utenteRepository;
     private final PasswordEncoder passwordEncoder;
     private static final String PASSWORD_PATTERN =
-            "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!_]).{8,}$";
+            "^(?=.*\\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!_]).{8,}$";
     private static final Pattern pattern = Pattern.compile(PASSWORD_PATTERN);
 
     // Constructor Injection (Invece di @Autowired sui campi)
     // Rende la classe testabile e le dipendenze chiare (e finali).
-    public UtenteService(UtenteRepositoryInt utenteRepository, PasswordEncoder passwordEncoder) {
+    public UtenteService(UtenteRepository utenteRepository, PasswordEncoder passwordEncoder) {
         this.utenteRepository = utenteRepository;
         this.passwordEncoder = passwordEncoder;
     }

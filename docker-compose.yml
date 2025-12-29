@@ -34,11 +34,16 @@ services:
     depends_on:
       - postgres                  # Aspetta che il DB sia pronto
     environment:
-      # SOVRASCRIVIAMO LA CONFIGURAZIONE DI SPRING PER DOCKER
-      # Nota la magia: al posto di "localhost" scriviamo "postgres" (il nome del servizio sopra)
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/bugboard_db
-      SPRING_DATASOURCE_USERNAME: admin
-      SPRING_DATASOURCE_PASSWORD: password123
+      # 1. Configurazione Database (Puntano ai placeholders ${DB_...} nel properties)
+      # IMPORTANTE: qui l'host è 'postgres' (il nome del servizio sopra), NON localhost!
+      - DB_URL=jdbc:postgresql://postgres:5432/bugboard_db
+      - DB_USERNAME=admin
+      - DB_PASSWORD=password123
 
+      # 2. Configurazione Sicurezza JWT (Punta a ${JWT_SECRET})
+      - JWT_SECRET=404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+
+      # 3. Configurazione DataSeeder (Punta a ${ADMIN_PASSWORD})
+      - ADMIN_PASSWORD=admin
 volumes:
   postgres_data:

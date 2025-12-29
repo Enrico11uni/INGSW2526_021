@@ -23,60 +23,24 @@ public class StatsDTO {
     }
 
     // Getter e Setter
-    public long getTotalIssues() {
-        return totalIssues;
-    }
+    public long getTotalIssues() { return totalIssues; }
+    public void setTotalIssues(long totalIssues) { this.totalIssues = totalIssues; }
 
-    public void setTotalIssues(long totalIssues) {
-        this.totalIssues = totalIssues;
-    }
+    public long getTodoIssues() { return todoIssues; }
+    public void setTodoIssues(long todoIssues) { this.todoIssues = todoIssues; }
 
-    public long getTodoIssues() {
-        return todoIssues;
-    }
+    public long getDoneIssues() { return doneIssues; }
+    public void setDoneIssues(long doneIssues) { this.doneIssues = doneIssues; }
 
-    public void setTodoIssues(long todoIssues) {
-        this.todoIssues = todoIssues;
-    }
+    public long getBugCount() { return bugCount; }
+    public void setBugCount(long bugCount) { this.bugCount = bugCount; }
 
-    public long getDoneIssues() {
-        return doneIssues;
-    }
+    public long getFeatureCount() { return featureCount; }
+    public void setFeatureCount(long featureCount) { this.featureCount = featureCount; }
 
-    public void setDoneIssues(long doneIssues) {
-        this.doneIssues = doneIssues;
-    }
+    public long getDocumentationCount() { return documentationCount; }
+    public void setDocumentationCount(long documentationCount) { this.documentationCount = documentationCount; }
 
-    public long getBugCount() {
-        return bugCount;
-    }
-
-    public void setBugCount(long bugCount) {
-        this.bugCount = bugCount;
-    }
-
-    public long getFeatureCount() {
-        return featureCount;
-    }
-
-    public void setFeatureCount(long featureCount) {
-        this.featureCount = featureCount;
-    }
-
-    public long getDocumentationCount() {
-        return documentationCount;
-    }
-
-    public void setDocumentationCount(long documentationCount) {
-        this.documentationCount = documentationCount;
-    }
-
-    public long getQuestionCount() {
-        return questionCount;
-    }
-
-    public void setQuestionCount(long questionCount) {
-        this.questionCount = questionCount;
-    }
-
+    public long getQuestionCount() { return questionCount;}
+    public void setQuestionCount(long questionCount) { this.questionCount = questionCount; }
 }

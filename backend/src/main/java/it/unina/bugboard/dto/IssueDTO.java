@@ -34,7 +34,9 @@ public class IssueDTO {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String reporterNome;
 
-    public IssueDTO() {}
+    public IssueDTO() {
+        // Costruttore vuoto necessario per la serializzazione/deserializzazione JSON
+    }
 
     public static IssueDTO fromEntity(Issue issue) {
         IssueDTO dto = new IssueDTO();

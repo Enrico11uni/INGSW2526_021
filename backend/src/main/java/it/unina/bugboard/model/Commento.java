@@ -53,7 +53,7 @@ public class Commento {
         return issue;
     }
 
-    // Setter per Issue
+    // Setter per Issue (richiamato all'interno di Issue)
     public Commento setIssue(Issue issue) {
         this.issue = issue;
         return this;

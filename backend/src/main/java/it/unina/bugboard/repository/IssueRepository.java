@@ -1,10 +1,10 @@
-package it.unina.bugboard.repositoryInt;
+package it.unina.bugboard.repository;
 
 import it.unina.bugboard.model.*;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
-public interface IssueRepositoryInt extends JpaRepository<Issue, Long> {
+public interface IssueRepository extends JpaRepository<Issue, Long> {
 
     List<Issue> findByStato(StatoIssue stato);
 

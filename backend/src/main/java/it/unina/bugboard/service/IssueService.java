@@ -6,7 +6,7 @@ import it.unina.bugboard.exception.ResourceNotFoundException;
 import it.unina.bugboard.exception.ResourceAlreadyExistsException;
 import it.unina.bugboard.exception.PermissionDeniedException;
 import it.unina.bugboard.model.*;
-import it.unina.bugboard.repositoryInt.IssueRepositoryInt;
+import it.unina.bugboard.repository.IssueRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -14,10 +14,10 @@ import java.util.List;
 @Service
 public class IssueService {
 
-    private final IssueRepositoryInt issueRepository;
+    private final IssueRepository issueRepository;
     private final UtenteService utenteService;
 
-    public IssueService(IssueRepositoryInt issueRepository, UtenteService utenteService) {
+    public IssueService(IssueRepository issueRepository, UtenteService utenteService) {
         this.issueRepository = issueRepository;
         this.utenteService = utenteService;
     }
@@ -116,6 +116,7 @@ public class IssueService {
         return trovaIssue(id);
     }
 
+    // metodi helper privati
     private Issue costruisciNuovaIssue(IssueDTO issueDTO, Utente reporter){
         return new Issue(issueDTO.getTitolo(), issueDTO.getDescrizione(), issueDTO.getTipo(), issueDTO.getPriorita(), issueDTO.getImmagine(), reporter);
     }

@@ -4,7 +4,7 @@ import it.unina.bugboard.dto.CommentoDTO;
 import it.unina.bugboard.model.Commento;
 import it.unina.bugboard.model.Issue;
 import it.unina.bugboard.model.Utente;
-import it.unina.bugboard.repositoryInt.CommentoRepositoryInt;
+import it.unina.bugboard.repository.CommentoRepository;
 import org.springframework.stereotype.Service;
 import it.unina.bugboard.exception.ResourceNotFoundException;
 import it.unina.bugboard.exception.PermissionDeniedException;
@@ -14,13 +14,13 @@ import java.util.List;
 @Service
 public class CommentoService {
 
-    private final CommentoRepositoryInt commentoRepository;
+    private final CommentoRepository commentoRepository;
     private final UtenteService utenteService;
     private final IssueService issueService;
 
     // Constructor Injection (Invece di @Autowired sui campi)
     // Rende la classe testabile e le dipendenze chiare (e finali).
-    public CommentoService(CommentoRepositoryInt commentoRepository, UtenteService utenteService, IssueService issueService){
+    public CommentoService(CommentoRepository commentoRepository, UtenteService utenteService, IssueService issueService){
         this.commentoRepository = commentoRepository;
         this.utenteService = utenteService;
         this.issueService = issueService;
@@ -47,8 +47,6 @@ public class CommentoService {
                 .map(CommentoDTO::fromEntity)
                 .toList();
     }
-
-    // Per il futuro: se si vuole aggiungere un getCommentoByAutore, per vedere tutti i propri commenti
 
     @Transactional
     public CommentoDTO eliminaCommento(Long idCommento, Long idUtenteLoggato){

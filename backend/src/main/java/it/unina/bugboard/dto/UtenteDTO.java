@@ -17,14 +17,16 @@ public class UtenteDTO {
     private String email;
     @Size(min = 8, message = "La password deve avere almeno 8 caratteri")
     @Pattern(
-            regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!_]).*$",
+            regexp = "^(?=.*\\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!_]).*$",
             message = "La password deve contenere una maiuscola, una minuscola, un numero e un carattere speciale"
     )
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)      // La password arriva ma non torna indietro
     private String password; // Usato solo in ingresso dal Frontend. In uscita sarà null
     private Ruolo ruolo;
 
-    public UtenteDTO() {}
+    public UtenteDTO() {
+        // Costruttore vuoto necessario per la serializzazione/deserializzazione JSON
+    }
 
     public UtenteDTO(Long idUtente, String nome, String cognome, String email, String password, Ruolo ruolo) {
         this.idUtente = idUtente;

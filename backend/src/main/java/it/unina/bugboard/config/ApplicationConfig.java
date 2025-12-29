@@ -1,6 +1,6 @@
 package it.unina.bugboard.config;
 
-import it.unina.bugboard.repositoryInt.UtenteRepositoryInt;
+import it.unina.bugboard.repository.UtenteRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -15,9 +15,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 @Configuration
 public class ApplicationConfig {
 
-    private final UtenteRepositoryInt utenteRepository;
+    private final UtenteRepository utenteRepository;
 
-    public ApplicationConfig(UtenteRepositoryInt utenteRepository) {
+    public ApplicationConfig(UtenteRepository utenteRepository) {
         this.utenteRepository = utenteRepository;
     }
 

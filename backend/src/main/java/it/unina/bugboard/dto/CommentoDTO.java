@@ -20,7 +20,9 @@ public class CommentoDTO {
     private Long issueId;
     private String issueTitolo;
 
-    public CommentoDTO() {}
+    public CommentoDTO() {
+        // Costruttore vuoto necessario per la serializzazione/deserializzazione JSON
+    }
 
     public static CommentoDTO fromEntity(Commento commento) {
         CommentoDTO dto = new CommentoDTO();
