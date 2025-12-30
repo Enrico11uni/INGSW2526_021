@@ -1,49 +1,22 @@
-
 services:
-  # --- SERVIZIO 1: DATABASE ---
-  postgres:
-    image: postgres:16
-    container_name: bugboard-db
-    environment:
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: password123
-      POSTGRES_DB: bugboard_db
-    ports:
-      - "5433:5432" # Su AWS meglio usare la porta standard
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-
-  # --- SERVIZIO 2: PGADMIN (Opzionale su AWS, ma comodo) ---
-  pgadmin:
-    image: dpage/pgadmin4
-    container_name: bugboard-pgadmin
-    environment:
-      PGADMIN_DEFAULT_EMAIL: admin@admin.com
-      PGADMIN_DEFAULT_PASSWORD: admin
-    ports:
-      - "5050:80"
-    depends_on:
-      - postgres
-
-  # --- SERVIZIO 3: IL TUO BACKEND ---
+  # --- SERVIZIO UNICO: IL TUO BACKEND ---
   backend:
-    build: ./backend                      # Costruisci usando il Dockerfile nella cartella corrente
+    build: ./backend
     container_name: bugboard-app
     ports:
-      - "8080:8080"               # Apri la porta per il Frontend
-    depends_on:
-      - postgres                  # Aspetta che il DB sia pronto
+      - "8080:8080"
     environment:
-      # 1. Configurazione Database (Puntano ai placeholders ${DB_...} nel properties)
-      # IMPORTANTE: qui l'host è 'postgres' (il nome del servizio sopra), NON localhost!
-      - DB_URL=jdbc:postgresql://postgres:5432/bugboard_db
-      - DB_USERNAME=admin
-      - DB_PASSWORD=password123
+      # 1. Configurazione Database (Puntano a RDS)
+      - DB_URL=jdbc:postgresql://bugboard-db.cjuqsci8qcz4.eu-north-1.rds.amazonaws.com:5432/bugboard
+      
+      # Username standard
+      - DB_USERNAME=postgres
 
-      # 2. Configurazione Sicurezza JWT (Punta a ${JWT_SECRET})
+      # Password DB RDS
+      - DB_PASSWORD=BugboardEnricoAntonio11!
+
+      # 2. Configurazione Sicurezza JWT
       - JWT_SECRET=404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
 
-      # 3. Configurazione DataSeeder (Punta a ${ADMIN_PASSWORD})
+      # 3. Configurazione DataSeeder
       - ADMIN_PASSWORD=admin
-volumes:
-  postgres_data:
