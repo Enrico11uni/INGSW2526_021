@@ -50,7 +50,7 @@ public class VisualizzazioneOwnIssuesController {
         issuesTable.setItems(tableData);
         loadIssuesData();
 
-        // Animazione di ingresso
+        // Animazione D'Ingresso
         Platform.runLater(() -> {
             if (issuesTable.getParent() != null && issuesTable.getParent().getParent() instanceof Pane) {
                 AnimationUtil.playEntranceAnimation((Pane) issuesTable.getParent().getParent());
@@ -110,36 +110,30 @@ public class VisualizzazioneOwnIssuesController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/IssueDetailView.fxml"));
             javafx.scene.Parent root = loader.load();
 
-            // Passiamo i dati al controller
             IssueDetailController controller = loader.getController();
             controller.setModel(issue);
 
-            // Creiamo la nuova finestra (Stage)
             Stage stage = new Stage();
             stage.setTitle("Dettaglio Issue #" + issue.getIdIssue());
 
-            // Impostiamo Modality.APPLICATION_MODAL così non puoi cliccare sotto finché non chiudi questa
             stage.initModality(javafx.stage.Modality.APPLICATION_MODAL);
 
             javafx.scene.Scene scene = new javafx.scene.Scene(root);
 
-            // Aggiungiamo il CSS per mantenere lo stile
             scene.getStylesheets().add(getClass().getResource("/styles/AppStyles.css").toExternalForm());
 
             stage.setScene(scene);
 
-            // Dimensioni comode per il popup
             stage.setWidth(1100);
             stage.setHeight(750);
 
-            stage.showAndWait(); // Mostra e aspetta
+            stage.showAndWait();
 
         } catch (Exception e) {
             AlertUtil.showError("Errore apertura dettaglio", e.getMessage());
         }
     }
 
-    // metodo del tasto di aggiornamento
     @FXML
     private void onRefreshClick(){
         issuesTable.setDisable(true);
@@ -150,10 +144,9 @@ public class VisualizzazioneOwnIssuesController {
             public void run() {
                 javafx.application.Platform.runLater(() -> issuesTable.setDisable(false));
             }
-        }, 500); // Mezzo secondo di "freeze" tasto
+        }, 500);
     }
 
-    // --- METODI STANDARD PER TABELLA ---
 
     private void setupColumns() {
         MFXTableColumn<Issue> colTitolo = createTextColumn("Titolo", Issue::getTitolo, 300);

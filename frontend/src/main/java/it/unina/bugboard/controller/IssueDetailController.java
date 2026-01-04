@@ -132,7 +132,6 @@ public class IssueDetailController implements DataInitializable<Issue> {
             chatContainer.getChildren().clear();
             List<Commento> commenti = task.getValue();
             if (commenti != null) {
-                // MODIFICA QUI: Recuperiamo l'ID, non il nome
                 Long myId = UtenteSession.getInstance().getIdUtente();
 
                 for (Commento c : commenti) {

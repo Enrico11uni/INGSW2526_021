@@ -1,5 +1,5 @@
 services:
-  # --- SERVIZIO UNICO: IL TUO BACKEND ---
+  # --- SERVIZIO UNICO: BACKEND ---
   backend:
     build: ./backend
     container_name: bugboard-app

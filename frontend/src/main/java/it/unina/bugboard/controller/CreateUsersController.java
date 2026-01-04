@@ -19,7 +19,6 @@ import javafx.scene.layout.StackPane;
 
 public class CreateUsersController {
 
-    // --- COSTANTI E CONFIGURAZIONE ---
     private static final String EMAIL_REGEX = "^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$";
     // Regex identica a quella usata nel Backend e in ChangePasswordController
     private static final String PASS_REGEX = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!_]).{8,}$";

@@ -55,7 +55,6 @@ public class VisualizzazioneAllIssuesController {
         Task<List<Issue>> task = new Task<>() {
             @Override
             protected List<Issue> call() throws Exception {
-                // Il service chiamerà ApiErrorHandler se qualcosa va storto
                 return issueService.getAllIssues();
             }
         };
@@ -220,7 +219,6 @@ public class VisualizzazioneAllIssuesController {
 
                 double actionsColumnWidth = 42.0;
 
-                // Controllo di sicurezza: verifichiamo che esista la 6a colonna
                 if (columns.size() > 5) {
                     MFXTableColumn<Issue> colAzioni = columns.get(5);
                     colAzioni.setPrefWidth(actionsColumnWidth);
@@ -257,7 +255,7 @@ public class VisualizzazioneAllIssuesController {
                 Issue selected = issuesTable.getSelectionModel().getSelectedValues().stream().findFirst().orElse(null);
 
                 if (selected != null) {
-                    openDetailPopup(selected); // <--- Chiamiamo il metodo popup
+                    openDetailPopup(selected);
                     event.consume();
                 }
             }
@@ -275,7 +273,7 @@ public class VisualizzazioneAllIssuesController {
             public void run() {
                 javafx.application.Platform.runLater(() -> issuesTable.setDisable(false));
             }
-        }, 500); // Mezzo secondo di "freeze" tasto
+        }, 500);
     }
 
     // Metodo privato per creare e aprire la finestra
@@ -292,21 +290,18 @@ public class VisualizzazioneAllIssuesController {
             Stage stage = new Stage();
             stage.setTitle("Dettaglio Issue #" + issue.getIdIssue());
 
-            // Impostiamo Modality.APPLICATION_MODAL così non puoi cliccare sotto finché non chiudi questa
             stage.initModality(javafx.stage.Modality.APPLICATION_MODAL);
 
             javafx.scene.Scene scene = new javafx.scene.Scene(root);
 
-            // Aggiungiamo il CSS per mantenere lo stile
             scene.getStylesheets().add(getClass().getResource("/styles/AppStyles.css").toExternalForm());
 
             stage.setScene(scene);
 
-            // Dimensioni comode per il popup
             stage.setWidth(1100);
             stage.setHeight(750);
 
-            stage.showAndWait(); // Mostra e aspetta
+            stage.showAndWait();
 
         } catch (Exception e) {
             AlertUtil.showError("Errore apertura dettaglio", e.getMessage());
@@ -315,7 +310,6 @@ public class VisualizzazioneAllIssuesController {
 
     private void setupContextMenu() {
         contextMenu = new ContextMenu();
-        // Permettiamo anche il tasto destro generico sulla riga (opzionale ma comodo)
         issuesTable.setOnContextMenuRequested(event ->
                 showContextMenu(issuesTable, event.getScreenX(), event.getScreenY())
         );
