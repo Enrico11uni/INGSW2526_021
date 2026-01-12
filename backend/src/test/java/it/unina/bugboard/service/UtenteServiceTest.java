@@ -32,7 +32,7 @@ class UtenteServiceTest {
     @Test
     void testCreaUtenza_TC1_Successo() {
         // Arrange
-        Utente admin = new Utente("Admin", "User", "admin@test.com", "pwd", Ruolo.AMMINISTRATORE);
+        Utente admin = new Utente("Admin", "User", "admin@test.com", "P4ssw0rd!", Ruolo.AMMINISTRATORE);
         ReflectionTestUtils.setField(admin, "idUtente", 1L);
 
         // DTO valido (Ruolo USER o ADMIN è ininfluente per la validità, basta che i dati siano corretti)
@@ -57,7 +57,7 @@ class UtenteServiceTest {
     @Test
     void testCreaUtenza_TC2_RichiedenteNonAutorizzato() {
         // Arrange
-        Utente simpleUser = new Utente("Simple", "User", "user@test.com", "pwd", Ruolo.USER);
+        Utente simpleUser = new Utente("Simple", "User", "user@test.com", "P4ssw0rd!", Ruolo.USER);
         ReflectionTestUtils.setField(simpleUser, "idUtente", 2L);
         UtenteDTO dto = new UtenteDTO(null, "Mario", "Rossi", "new@test.com", "P4ssw0rd!", Ruolo.USER);
 
@@ -86,7 +86,7 @@ class UtenteServiceTest {
     @Test
     void testCreaUtenza_TC4_PasswordDebole() {
         // Arrange
-        Utente admin = new Utente("Admin", "User", "admin@test.com", "pwd", Ruolo.AMMINISTRATORE);
+        Utente admin = new Utente("Admin", "User", "admin@test.com", "P4ssw0rd!", Ruolo.AMMINISTRATORE);
         ReflectionTestUtils.setField(admin, "idUtente", 1L);
         // Password "weak" non rispetta la regex
         UtenteDTO dto = new UtenteDTO(null, "Mario", "Rossi", "new@test.com", "weak", Ruolo.USER);
@@ -102,7 +102,7 @@ class UtenteServiceTest {
     @Test
     void testCreaUtenza_TC5_EmailDuplicata() {
         // Arrange
-        Utente admin = new Utente("Admin", "User", "admin@test.com", "pwd", Ruolo.AMMINISTRATORE);
+        Utente admin = new Utente("Admin", "User", "admin@test.com", "P4ssw0rd!", Ruolo.AMMINISTRATORE);
         ReflectionTestUtils.setField(admin, "idUtente", 1L);
         UtenteDTO dto = new UtenteDTO(null, "Mario", "Rossi", "esiste@test.com", "P4ssw0rd!", Ruolo.USER);
 
