@@ -25,13 +25,19 @@
 *Uno sguardo all'applicazione in esecuzione nell'ambiente di produzione.*
 
 ### Login & Autenticazione
-<img src="screenshots/login_screen.png" alt="Schermata di Login" width="800"/>
+<img src="screenshots/login.png" alt="Schermata di Login" width="800"/>
 
 ### Dashboard & Lista Issue
 <img src="screenshots/dashboard.png" alt="Dashboard Principale" width="800"/>
 
 ### Creazione Nuova Segnalazione
-<img src="screenshots/create_issue.png" alt="Modale Creazione Issue" width="800"/>
+<img src="screenshots/crea_issue.png" alt="Modale Creazione Issue" width="800"/>
+
+### Visualizzazione Tabella Issue
+<img src="screenshots/allissues.png" alt="Modale Creazione Issue" width="800"/>
+
+### Visualizzazione Dettaglio Issue
+<img src="screenshots/detail.png" alt="Modale Creazione Issue" width="800"/>
 
 ---
 
