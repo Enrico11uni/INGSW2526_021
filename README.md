@@ -57,7 +57,7 @@ Il progetto segue un'architettura **Client-Server** completamente disaccoppiata:
 ## 🛠 Tech Stack
 
 ### Backend
-* **Linguaggio:** Java 17+
+* **Linguaggio:** Java 21 LTS
 * **Framework:** Spring Boot 3 (Web, Data JPA, Validation)
 * **Sicurezza:** JWT (JSON Web Tokens) & BCrypt per l'hashing delle password
 * **Database:** PostgreSQL 15
