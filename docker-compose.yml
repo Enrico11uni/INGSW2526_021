@@ -6,17 +6,18 @@ services:
     ports:
       - "8080:8080"
     environment:
-      # 1. Configurazione Database (Puntano a RDS)
-      - DB_URL=jdbc:postgresql://bugboard-db.cjuqsci8qcz4.eu-north-1.rds.amazonaws.com:5432/bugboard
-      
+      # Configurazione Database (Puntano a RDS)
+      - DB_URL=${DB_URL}
+
       # Username standard
-      - DB_USERNAME=postgres
+      - DB_USERNAME=${DB_USERNAME}
 
       # Password DB RDS
-      - DB_PASSWORD=BugboardEnricoAntonio11!
+      - DB_PASSWORD=${DB_PASSWORD}
 
-      # 2. Configurazione Sicurezza JWT
-      - JWT_SECRET=404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+      # Configurazione Sicurezza JWT
+      - JWT_SECRET=${JWT_SECRET}
 
-      # 3. Configurazione DataSeeder
-      - ADMIN_PASSWORD=admin
+      # Credenziali Admin di default
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      

@@ -1,0 +1,15 @@
+# --- SICUREZZA (FONDAMENTALE) ---
+.env
+
+# --- Java & Maven ---
+target/
+out/
+*.class
+
+# --- IntelliJ IDEA ---
+.idea/
+*.iml
+
+# --- Sistema Operativo ---
+.DS_Store
+Thumbs.db
