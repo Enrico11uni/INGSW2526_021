@@ -16,8 +16,8 @@
 **Anno Accademico:** 2025/2026
 
 ### 👥 Autori
-* **Antonio Renato Chieppa** - Matr. N686005121
-* **Enrico Ajese** - Matr. N86005843
+* **Antonio Renato Chieppa** - Matricola: N686005121
+* **Enrico Ajese** - Matricola: N86005843
 
 ---
 
